@@ -1,4 +1,4 @@
-# Courses given during autumn 2025
+## Courses given during autumn 2025
 
 * SC00034: Gene Expression analysis using R
   * [qPCR analysis](https://github.com/BDC-training/HT25/wiki/GEx-qPCR-analysis) of _c-myc_ expression in brain and kidney 
