@@ -26,64 +26,138 @@ Create a file named ``qc.sh`` and add the following:
 ```
 #!/bin/bash -l
 
-#$ -N QC
+#$ -N QC_<your_name>
 #$ -j y
 #$ -cwd
 #$ -pe mpi 1 
 #$ -q all.q
 
+# input
+file=$1
+
+# modules
+fastqc/0.12.1
+module load java/jdk17
+
 # run QC on a fastq file
+<write here your command to run fastqc>
 
-<write here your command>
-
-# print end message
-echo "--------------- Fin ---------------"
 ```
 
-Insert your command to run ``fastqc`` and analyze all samples.
+Save the changes and queue the job using ``qsub``:
 
-
-
-
-
-```sh
-# running fastqc for all the samples
-fastqc -o . *fastq.gz 
-
-# Running multiqc to gather all html reports
-multiqc --filename multiqc_report_Raw_data \ # output filename
-    --title Raw_data                       \ # title in the html file
-    .                                        # output directory
 ```
-* Open ``multiqc_report_Raw_data.html`` in your web browser.
+qsub qc.sh /home/courses/Transcriptomics/ERR1523942_1.fastq.gz
+```
 
->Q1. What are your conclusions about the quality of the sequencing?
+Look at the queue. _Hint: use ``qstat``_
+
+>Q. Is your job running? or is it waiting to be processed?
+
+
+Analyze all samples.
+
+```
+ for i in /path/to/the/fastq/files/*gz; do qsub qc.sh $i; done
+```
+
+Run ``multiqc`` to create the summary of all fastqc reports. Run ``multiqc --help`` to know how to run the tool.
+
+Open the geretated htlm report and answer the following questions. _Hint: you can use ``firefox`` in the server or you can download the report to your computer (this is a quicker to navigate the report)_
+
+``` 
+firefox /name/of/your/multiqc_report.htlm &
+```
+
+>Q. How many reads do we have per sample? Do you think it is enough to do a differenciale expression (DE) analysis?
+
+<!--
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_3.png" width="50%"></p>
+-->
+
+>Q. As you can see, the % of duplicates is quite high. It this normal or could it cause any problems in the downstream analysis?
+
+<!--
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_4.png" width="50%"></p>
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_4_a.png" width="50%"></p>
+-->
+
+>Q. Looking a the Sequence Quality Histograms. What can you conclude about the quality?
+
+<!--
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_5.png" width="50%"></p>
+-->
+
+>Q. All samples failed the Per Base Sequence Content, why? Can this have a negative impact on the analysis of our data?
+
+<!--
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_6.png" width="50%"></p>
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_7.png" width="50%"></p>
+-->
+
+>Q. In the Sequence Lentgh Distribution is shown that there are different lengths of sequences. What could be an explanation of this, since in the paper it is stated that _"Libraries were ... sequenced using the HiSeq SBS V4 kit (2 × 125 base pair paired-end reads) 125 base pair paired-end reads)"_?
+
+<!--
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_9.png" width="50%"></p>
+-->
+
+>Q. In the Adapter Content graph, we see ther presence of an adapter. Which one is it and can it cause a problem when performnig the downstream analysis?
+
+<!--
+<img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_10.png" width="50%"></p>
+-->
+
+>Q. In the overall, What are your conclusions about the quality of the sequencing?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```
 Expected graphs, a little per base N content, expected duplication level. Ok!
 ```
-
 </details><br>-->
 
 
 ## QC Filtering (Trim Galore!)
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
-possible adapters left, etc. [Trim Galore!](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
+possible adapters left, etc. [Trim Galore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
 offers both quality and adapter trimming as well as quality control. As we can run ``fastqc`` on the go, the next step is to gather all the reports with ``multiqc``:
 
-```sh
+Create a file named ``qc.sh`` and add the following:
+
+```
+#!/bin/bash -l
+
+#$ -N TrimGalore_<your_name>
+#$ -j y
+#$ -cwd
+#$ -pe mpi 1 
+#$ -q all.q
+
+# input
+file=$1
+
+# modules
+module load trimgalore/0.6.10
+module load fastqc/0.12.1
+module load java/jdk17
+
 # processing R1 and R2 simultaneously
-trim_galore --paired       \ # processes the data as paired-end files (both reads must pass the filters to be retained)
-    --quality 20           \ # trims low-quality ends from the reads in addition to adapter removal
-    --max_n 0.2            \ # discards reads that exceed the number of N's in the read
-    --length 40            \ # discards reads that became shorter than the set length
-    --fastqc               \ # runs FastQC on the trimmed set
-    -o trim_galore         \ # sets the output directory
-    Ctrl1_1.fastq.gz       \ # Read 1 file
-    Ctrl1_2.fastq.gz         # Read 2 file
+trim_galore --paired --quality 20 --max_n 0.2 --length 40 --fastqc -o trim_galore /home/courses/Transcriptomics/$1"_1.fastq.gz" home/courses/Transcriptomics/$1"_2.fastq.gz" 
+
+Save the changes and queue the job using ``qsub``:
+
+```
+qsub trim.sh ERR1523942
+```
+
+Look at the queue to check your job is successfully running.
+
+>Q. What do all the flagst mean? What are we trimming?
+
+
+```sh
+
 
 # running multiqc to gather all html reports
 multiqc --filename multiqc_report_Trimmed_data --title Trimmed_data .                    
