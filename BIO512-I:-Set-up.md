@@ -116,7 +116,7 @@ Use ``hisat2-build`` to create the index of the genome. Remember you can run the
 hisat2-build Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa  Leishmania_infantum_gca_900500625.LINF.dna.toplevel
 -->
 
-This step doesn't take long for a small genome, however for human genome it will take a while. The good thing is that we do this step only once!
+This step doesn't take long for a small genome, however for human genome it will take a while, more than one hour. The good thing is that we do this step only once!
 
 As we are not going to map our samples towards _Leishmania_ remove the ``db`` directory. 
 
