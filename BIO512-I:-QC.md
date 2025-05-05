@@ -121,9 +121,9 @@ Expected graphs, a little per base N content, expected duplication level. Ok!
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
 possible adapters left, etc. [Trim Galore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
-offers both quality and adapter trimming as well as quality control. As we can run ``fastqc`` on the go, the next step is to gather all the reports with ``multiqc``:
+offers both quality and adapter trimming as well as quality control reports. 
 
-Create a file named ``qc.sh`` and add the following:
+Create a file named ``trim.sh`` and add the following:
 
 ```
 #!/bin/bash -l
@@ -144,6 +144,7 @@ module load java/jdk17
 
 # processing R1 and R2 simultaneously
 trim_galore --paired --quality 20 --max_n 0.2 --length 40 --fastqc -o trim_galore /home/courses/Transcriptomics/$1"_1.fastq.gz" home/courses/Transcriptomics/$1"_2.fastq.gz" 
+```
 
 Save the changes and queue the job using ``qsub``:
 
@@ -151,28 +152,29 @@ Save the changes and queue the job using ``qsub``:
 qsub trim.sh ERR1523942
 ```
 
-Look at the queue to check your job is successfully running.
+Look at the queue to check your job is successfully running. Using one core, the analysis will finish in ~90 mins.
 
->Q. What do all the flagst mean? What are we trimming?
+>Q. What do all the flags mean?
 
+Run ``multiqc`` once you have all the trimmed files:
 
 ```sh
-
-
 # running multiqc to gather all html reports
 multiqc --filename multiqc_report_Trimmed_data --title Trimmed_data .                    
 ```
 
-* Open the report file from the trimmed data ``multiqc_report_Trimmed_data.html``.
+Open the report file from the trimmed data ``multiqc_report_Trimmed_data.html`` and answer the following:
 
->Q2. How many reads were trimmed? If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!_
+>Q. How many reads were trimmed? 
+
+>Q. If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!_
 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 ```{console}
-~0.4 – 0.9%
-```
+~0.2 – 0.6% 9M-27M bp
+ ```
 ![](/home/xdavma/Documentation/rnaseq_ans_1.png)
 
 ```{console}
