@@ -50,14 +50,9 @@ In a normal situation you would use this file to download your data to the serve
 * Create a symbolic link to the files that are at ``/home/courses/Transcriptomics/``. 
 
 ```
-ln -s /home/courses/Transcriptomics/ERR1523942_1.fastq.gz .
+ln -s /home/courses/Transcriptomics/ERR1523942_1_12.fastq.gz ERR1523942_1_12.fastq.gz
 ```
 
-Remember you can do a ``for loop``:
-
-```
-for i in *gz; do ln -s $i .; done
-```
 
 For each sample identify if it is a ``Normal`` or ``Infected`` sample, and the number of the replicate. This will help us later on when we want to do gene comparisons. _Hint: Click around the ENA webpage_.
 
@@ -88,7 +83,7 @@ For each sample identify if it is a ``Normal`` or ``Infected`` sample, and the n
 	
 ## The database
 
-Our samples are from human origin, therefore we will be mapping our ``fastq`` files towards the human genome. Once again, to avoid several copies of the human genome, the database is already prepared and it is found at ``/home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/HISATIndex/genome.fa``.
+Our samples are from human origin, therefore we will be mapping our ``fastq`` files towards the human genome. Once again, to avoid several copies of the human genome, the database is already prepared and it is found at ``/home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/STARIndex/2.7.10/``.
 
 To practice how you would prepare a database to be used by mapping algorithms, we will use the _Leishmania infantum_ genome.
 
