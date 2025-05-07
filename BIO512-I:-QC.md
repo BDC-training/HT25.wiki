@@ -13,7 +13,7 @@ _Course: HT25 Bioinformatic for RNA and protein analysis (BIO512)_
 
 We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/).
 
-First load these modules:
+* Load these modules:
 
 ```
 fastqc/0.12.1
@@ -21,7 +21,10 @@ multiqc/1.14
 trimgalore/0.6.10
 ```
 
-Create a file named ``qc.sh`` and add the following:
+We will be using the queueing system to make the most of the server resources.
+
+* Create a file named ``qc.sh``
+* Copy this text:
 
 ```
 #!/bin/bash -l
@@ -44,30 +47,53 @@ module load java/jdk17
 
 ```
 
-Save the changes and queue the job using ``qsub``:
+* Modify accordingly
+* Save the changes 
+* Queue the job using ``qsub``
+
+<details>
+  <summary><i>Need some help?</i></summary>
 
 ```
-qsub qc.sh /home/courses/Transcriptomics/ERR1523942_1.fastq.gz
+qsub qc.sh fastq/ERR1523942_12_1.fastq.gz
 ```
 
-Look at the queue. _Hint: use ``qstat``_
+</details>
+
+* Look at the queue. _Hint: use ``qstat``_
 
 >Q. Is your job running? or is it waiting to be processed?
 
 
-Analyze all samples.
+* Analyze all samples
+
+<details>
+  <summary><i>Need some help?</i></summary>
+Remember we can use for-loops:
 
 ```
  for i in /path/to/the/fastq/files/*gz; do qsub qc.sh $i; done
 ```
 
-Run ``multiqc`` to create the summary of all fastqc reports. Run ``multiqc --help`` to know how to run the tool.
+</details>
 
-Open the geretated htlm report and answer the following questions. _Hint: you can use ``firefox`` in the server or you can download the report to your computer (this is a quicker to navigate the report)_
+* Run ``multiqc`` to create the summary of all fastqc reports. Use the following flags:
+
+```
+   --filename multiqc_report_Raw_data 
+   --title Raw_data 
+```
+
+* Open the geretated htlm report and answer the following questions. _Hint: you can use ``firefox`` in the server or you can download the report to your computer (this is a quicker to navigate the report)_
+
+<details>
+  <summary><i>Need some help?</i></summary>
+Don't forget the ampersand "&"
 
 ``` 
-firefox /name/of/your/multiqc_report.htlm &
+firefox /name/of/your/multiqc_report.html &
 ```
+</details>
 
 >Q. How many reads do we have per sample? Do you think it is enough to do a differenciale expression (DE) analysis?
 
@@ -123,7 +149,8 @@ There are a lot of tools that can help us to trim our data based on quality, eit
 possible adapters left, etc. [Trim Galore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
 offers both quality and adapter trimming as well as quality control reports. 
 
-Create a file named ``trim.sh`` and add the following:
+* Create a file named ``trim.sh``
+* Copy the following text:
 
 ```
 #!/bin/bash -l
@@ -143,31 +170,53 @@ module load fastqc/0.12.1
 module load java/jdk17
 
 # processing R1 and R2 simultaneously
-trim_galore --paired --quality 20 --max_n 0.2 --length 40 --fastqc -o trim_galore /home/courses/Transcriptomics/$1"_1.fastq.gz" home/courses/Transcriptomics/$1"_2.fastq.gz" 
+<write here your command to run trim_galore>
+```
+_Note: Running ``trim-galore`` without flags will give you the usage of the tool._
+
+* Use the following flags:
+
+```
+   --paired 
+   --quality 20 
+   --max_n 0.2 
+   --length 40 
+   --fastqc 
+   -o trim_galore 
 ```
 
-Save the changes and queue the job using ``qsub``:
+* Save the changes 
+* Queue the job using ``qsub``
+
+<details>
+  <summary><i>Need some help?</i></summary>
 
 ```
 qsub trim.sh ERR1523942
 ```
 
-Look at the queue to check your job is successfully running. Using one core, the analysis will finish in ~90 mins.
+</details>
+<!--
+--paired --quality 20 --max_n 0.2 --length 40 --fastqc -o trim_galore /home/courses/Transcriptomics/$1"_12_1.fastq.gz" home/courses/Transcriptomics/$1"_12_2.fastq.gz" 
+-->
+
+Look at the queue to check that your job is successfully running. If you would process all chromosomes, the job would finish in ~90 mins for each sample.
+
 
 >Q. What do all the flags mean?
 
-Run ``multiqc`` once you have all the trimmed files:
+* Run ``multiqc`` with these flags:
 
 ```sh
-# running multiqc to gather all html reports
-multiqc --filename multiqc_report_Trimmed_data --title Trimmed_data .                    
+   --filename multiqc_report_Trimmed_data 
+   --title Trimmed_data                     
 ```
 
 Open the report file from the trimmed data ``multiqc_report_Trimmed_data.html`` and answer the following:
 
 >Q. How many reads were trimmed? 
 
->Q. If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore!_
+>Q. If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore_
 
 
 <!--<details>
