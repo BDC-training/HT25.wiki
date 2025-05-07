@@ -21,7 +21,7 @@ The index of the genome was already created using the following code. DO NOT run
 STAR --runMode genomeGenerate                              \ # to run the genome indices generation job
     --genomeDir /db/STARIndex/2.7.4a                       \ # directory where the genome is stored
     --genomeFastaFiles /db/Homo_sapiens/Ensembl/GRCh37     \ # genome reference sequence
-    --sjdbGTFfile db/Homo_sapiens/Ensembl/GRCh37/genes.gtf \ # transcript annotation in GTF format
+    --sjdbGTFfile /db/Homo_sapiens/Ensembl/GRCh37/genes.gtf \ # transcript annotation in GTF format
     --runThreadN 10                                        \ # number of threads to be used
 ```
 Create a directory named ``mapping``.
@@ -170,14 +170,16 @@ igvtools count                                                           \ # too
 ```
 
 * Select one **Ctrl** and one **Leishmaniasis** sample and load their corresponding ``BAM`` and ``tdf`` files in ``IGV``
-* Right-click in the ``Annotation track`` to see all known/annotated splice forms
-* Try the ``view-as-pairs`` option
+* Right click in the **Coverage track** and select ``Set Data Range``, then set the ``Max`` to 500. Do this for both alignments
+* Right click in the **Ctrl** alignment and select ``Color alignments by``, then ``read strand`` 
+* Right click in the **Ctrl** alignment and select ``Color alignments by``, then ``first of pair strand`` 
+* 
+>Q. What is the difference between the different color schemes?
 
->Q. Are the benefits using a “splice-junction-aware” aligner such as STAR visible? 
+>Q. What are the benefits of using a “splice-junction-aware” aligner such as HISAT2? 
 
->Q. How many transcript isoforms are known (in RefSeq) for the BRCA1 gene? 
-
->Q. Do all of them seem to be expressed in this sample? 
+>Q. Investigate these genes and try to determine if they are up- or downregulated: _CD163_, _KLRD1_, _KLRC1_, _BCL2L14_ and _OLR1_
+>Q. Could the aforementioned genes be related to an infection state?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
