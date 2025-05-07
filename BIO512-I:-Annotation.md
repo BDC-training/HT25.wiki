@@ -5,7 +5,7 @@ _Course: HT25 Bioinformatic for RNA and protein analysis (BIO512)_
 **The aim of this practical is to introduce you to a general workflow to perform a functional analysis based on the results of an RNAseq experiment.**
 ***
 <p  align="center">
-<img src="https://github.com/bcfgothenburg/Images/blob/master/pathway_analysis.png" width="80%"></p>
+<img src="https://htseq.readthedocs.io/en/master/_images/count_modes.png" width="40%"></p>
 
 ***
 ## Gene quantification 
@@ -23,15 +23,36 @@ It depends on what we want to quantify
 
 [featureCounts](https://subread.sourceforge.net/) is a program for counting reads to genomic features such as genes, exons, promoters and genomic bins. It is quicker than other tools and it can generate a matrix on the go, which would be the input to the ``Differential expression`` analysis: 
 
+Create a file named ``counts.sh``, add the following and run:
+
+
 ```sh
-featureCounts -p                                                              \ # indicative that we are using paired-end data
-    --countReadPairs                                                          \ # Count fragments instead of reads
-    -s 2                                                                      \ # library strandness: reverse
-    -t exon                                                                   \ # feature to count
-    -a /db/Homo_sapiens/Ensembl/GRCh37/genes.gtf                              \ # transcript annotation 
-    -o VL.counts                                                              \ # output file name
-    Ctrl1Aligned.sortedByCoord.out.bam Ctrl2Aligned.sortedByCoord.out.bam ... \ # alignment files 
+#!/bin/bash -l
+
+#$ -N count_<your_name>
+#$ -j y
+#$ -cwd
+#$ -pe mpi 1 
+#$ -q all.q
+
+# input
+dirGenes=/home/db/Homo_sapiens/Ensembl/GRCh37/Annotation/Genes
+dirIndex=/home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/STARIndex/2.7.4a/
+dirTrim=/home/xdavma/transcriptomics/trim_galore/
+
+# modules
+module load subread/2.0.6
+
+# mapping trimmed reads with default parameters for one sample
+featureCounts -p                                            \ # indicative that we are using paired-end data
+    --countReadPairs                                        \ # Count fragments instead of reads
+    -s 2                                                    \ # library strandness: reverse
+    -t exon                                                 \ # feature to count
+    -a /db/Homo_sapiens/Ensembl/GRCh37/genes.gtf            \ # transcript annotation 
+    -o VL.counts                                            \ # output file name
+     BAM-FILE_1 BAM-FILE-2 BAM-FILE-3 ...                   \ # alignment files 
 ```
+
 >Q9. Why are we using ``reverse`` as strand-specific assay?
 
 <!--<details>
