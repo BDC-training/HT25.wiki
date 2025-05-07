@@ -23,9 +23,9 @@ Once you have read the article,
 ArrayExpress database (available at: http://www.ebi.ac.uk/arrayexpress; accession number E-MTAB-4902).
 --> 
 
-Go to the <ENA>(https://www.ebi.ac.uk/ena/browser/home) database.
+* Go to the <ENA>(https://www.ebi.ac.uk/ena/browser/home) database.
 
-Search for the data using the accession. You should see this screen:
+* Search for the data using the accession. You should see this screen:
 
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_1.png" width="70%">
 
@@ -37,17 +37,17 @@ Search for the data using the accession. You should see this screen:
 
 To download the sequences click on ``Study (1)`` and then ``ERP016409``. At the bottom of the page you will see a table where you can downlad the ``fastq`` files.
 
-Click on ``Downoad All`` above the ``Generated FASTQ files: FTP`` column. A window will appear saying that we will download a script.
+* Click on ``Downoad All`` above the ``Generated FASTQ files: FTP`` column. A window will appear saying that we will download a script.
 
-Click ``Yes`` and inspect the file.
+* Click ``Yes`` and inspect the file.
 
 >Q. Why are there twice as many files as samples?
 
 In a normal situation you would use this file to download your data to the server. However, in our case the data has already been downloaded to avoid several copies of the same files, which may fill up the storage.
 
-Create a directory named ``Fastq`` and enter the directory.
+* Create a directory named ``Fastq`` and enter the directory.
 
-Create a symbolic link to the files that are at ``/home/courses/Transcriptomics/``. 
+* Create a symbolic link to the files that are at ``/home/courses/Transcriptomics/``. 
 
 ```
 ln -s /home/courses/Transcriptomics/ERR1523942_1.fastq.gz .
@@ -92,25 +92,35 @@ Our samples are from human origin, therefore we will be mapping our ``fastq`` fi
 
 To practice how you would prepare a database to be used by mapping algorithms, we will use the _Leishmania infantum_ genome.
 
-Create a directory named ``db`` and enter the directory.
+* Create a directory named ``db`` and enter the directory.
 
->Q. From where could you download the _Leishmania infantum_ genome?
+>Q. Besides Ensemble, from where could you download the _Leishmania infantum_ genome?
 
-Go to [EnsemblProtists](https://protists.ensembl.org/index.html), a browser for protist genomes like _Leishmania_.
+* Go to [EnsemblProtists](https://protists.ensembl.org/index.html), a browser for protist genomes like _Leishmania_.
 
-Click on the ``Downloads`` tab at the top of the page.
+* Click on the ``Downloads`` tab at the top of the page.
 
-In the table locate _Leishmania infantum_ and click on ``FASTA`` under ``DNA(FASTA)`` as we want the entire genome. You will be redirected to the ftp site of Ensembl. 
+In the table locate _Leishmania infantum_ and click on ``FASTA`` under ``DNA(FASTA)``, as we want the entire genome. You will be redirected to the ftp site of Ensembl. 
 
-Copy the link to the [Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz](https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-60/protists/fasta/protists_euglenozoa1_collection/leishmania_infantum_gca_900500625/dna/Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz) and use ``wget`` to download the genome.
+* Copy the link to the [Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz](https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-60/protists/fasta/protists_euglenozoa1_collection/leishmania_infantum_gca_900500625/dna/Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz) and use ``wget`` to download the genome.
 
-Unzip the file and load these modules:
+* Unzip the file and load these modules:
 
 ```
 python/3.11
-hisat2/2.2.1
+star/2.7.10
 ```
-Use ``hisat2-build`` to create the index of the genome. Remember you can run the program without arguments to display the help.
+
+* Run ``STAR`` to create the index of the genome. Use the following flags:
+
+```
+   --runMode genomeGenerate 
+   --genomeDir . 
+   --genomeFastaFiles /home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/WholeGenomeFasta/chr12.fa
+   --sjdbGTFfile /home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/WholeGenomeFasta/genes_chr12.gtf 
+   --sjdbOverhang 124
+```
+
 
 <!--
 hisat2-build Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa  Leishmania_infantum_gca_900500625.LINF.dna.toplevel
