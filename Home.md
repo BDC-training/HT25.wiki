@@ -24,7 +24,7 @@
   * [Galaxy intro](https://github.com/BDC-training/HT25/wiki/BMA231-VII:-Galaxy-intro) 
   * [Intro to R](https://github.com/BDC-training/HT25/wiki/BMA231-VIII:-Intro-to-R)
   
-* BIO512: Bioinformatica for RNA and protein analysis
+* BIO512: Bioinformatics for RNA and protein analysis
   * [Set up and data download](https://github.com/BDC-training/HT25/wiki/BIO512-I:-Set-up)
   * [QC](https://github.com/BDC-training/HT25/wiki/BIO512-II:-QC)
   * [Mapping](https://github.com/BDC-training/HT25/wiki/BIO512-III:-Mapping)
