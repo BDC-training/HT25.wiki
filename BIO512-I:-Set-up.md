@@ -138,7 +138,7 @@ As we are not going to map our samples towards _Leishmania_ remove the ``db`` di
 
 
 ***
-### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/BDC-training/HT25/wiki)
+### Home: [BIO512: Bioinformatics for RNA and protein analysis](https://github.com/BDC-training/HT25/wiki)
 ***
 
 
