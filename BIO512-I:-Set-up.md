@@ -146,4 +146,4 @@ As we are not going to map our samples towards _Leishmania_ remove the ``db`` di
 
 
 
-_Developed by Marcela Dávila, 2021. Updated by Marcela Dávila, 2023._
+_Developed by Marcela Dávila, 2021. Updated by Marcela Dávila, 2023,2025._
