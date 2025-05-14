@@ -184,8 +184,8 @@ Once you get the results, run ``multiqc`` using these flags:
 
 
 ***
-### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/BDC-training/HT25/wiki)
+### Home: [BIO512: Bioinformatics for RNA and protein analysis](https://github.com/BDC-training/HT25/wiki)
 ***
 
 
-_Developed by Marcela Dávila, 2021. Updated by Marcela Dávila, 2023._
+_Developed by Marcela Dávila, 2021. Updated by Marcela Dávila, 2023,2025._
