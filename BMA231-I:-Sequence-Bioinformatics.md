@@ -329,7 +329,7 @@ Let's download the sequences so we can have a closer look:
 
 </details><br>-->
 
-Let's translate it into a protein. Go to [EMBL-EBI services](https://www.ebi.ac.uk/services). The European Bioinformatics Institute (EMBL-EBI) has a lot of freely available and up-to-date molecular data resources. Here we will use ``sixpack``, a tool that will give us the translation of our DNA for each frame:
+Let's translate it into a protein. Go to [Emboss sixpack](https://www.ebi.ac.uk/jdispatcher/st/emboss_sixpack) part of [EMBL-EBI services](https://www.ebi.ac.uk/services). The European Bioinformatics Institute (EMBL-EBI) has a lot of freely available and up-to-date molecular data resources. Here we will use ``sixpack``, a tool that will give us the translation of our DNA for each frame:
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -338,8 +338,6 @@ Let's translate it into a protein. Go to [EMBL-EBI services](https://www.ebi.ac.
 
 </details><br>-->
 
-* In the **Search box** type ``sixpack``
-* Go to the tool
 * Upload the ``spike_genomic.fasta`` file
 * Leave the default parameters as they are
 * Click on ``Submit``
@@ -541,6 +539,8 @@ We will use this file later on.
 
 Go to [UniProt](https://www.uniprot.org/) and use the sequence ID from the best hit we got (you made a note under the Functional annotation with BLAST) and search the database. _We could've blasted the protein as well_:
 
+
+
 >Q21. What is the UniProt ID for this sequence?  Include a screenshot
 
 <!--<details>
@@ -553,7 +553,7 @@ SPIKE_SARS2
 
 </details><br>-->
 
-Have a look at the **Function** section:
+Click on it and have a look at the **Function** section:
 
 >Q22. What does ``SPIKE_SARS2`` do? No more than 20 words
 
@@ -594,7 +594,7 @@ To corroborate our knowledge on the function of the ``spike protein``, watch any
 
 Let’s investigate how different spike protein sequences are related through evolution. The first thing to do is to align the sequences so we can see any similarities/differences and then visualize these differences with a phylogenetic tree.
 
-Go to [Clustal Omega](https://www.ebi.ac.uk/Tools/msa/clustalo/), another service from EMBL-EBI. This is a program that aligns multiple sequences, in our case 50 ``spike proteins`` from different organism:
+Go to [Clustal Omega](https://www.ebi.ac.uk/jdispatcher/msa/clustalo), another service from EMBL-EBI. This is a program that aligns multiple sequences, in our case 50 ``spike proteins`` from different organism:
 
 * Upload the ``spike_proteins.fasta`` file
 * Leave the default parameters as they are
@@ -621,7 +621,7 @@ Now, let's download the alignment file so we can use it in a third party tool:
 * Save the "Alignment in CLUSTAL format with base/residue numbering" file as ``spike_proteins.clustal_num``
 
 
-Go to the **Phylogenetic Tree** tab. Here you will see the graphical representation of the alignment:
+Go to the **Phylogenetic Tree** tab. Here you will see the graphical representation of the alignment at the end of the page:
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -690,7 +690,7 @@ maybe in the second part of the protein
 </details><br>-->
 
 
-* ``Colour`` -> ``Clustalx``<br>
+* ``Colour`` -> ``Clustal``<br>
   This coloring scheme represents the category of the mayority of the residues in each column, for example:
   * Blue -> Hydrophobic
   * Red -> Positive charged
@@ -741,7 +741,7 @@ matching previous answer for hydrophobic
 To help in the visualization, we can cluster our sequences based on their phylogeny:
 
 * Select all the sequences ID (use \<shift\> on the **ID column**)
-* ``Calculate`` -> ``Calculate Tree or PCA ...``
+* ``Calculate`` -> ``Calculate Tree, PCA or PaSiMap ...``
 * Check ``Neighbour Joining`` as **Tree**
 * Click on ``Calculate``
 
@@ -857,7 +857,7 @@ Go to the **Structure** tab. ``ACE2`` is depicted in green while the RBD portion
 ![](spike_ace_2.png)
 </details><br>-->
 
-If you zoom in, you will also see the other molecules and their interactions, depicted with blue boxes ad green spheres.
+If you zoom in, you will also see the other molecules and their interactions, depicted with blue boxes and green spheres.
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -897,7 +897,7 @@ Now let's investigate some clinical samples from the ``spike protein``.
 Go to the [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/) portal. 
 
 * Click on the ``Find Data`` drop down menu at the top of the page
-* Select ``Up-to-date SARS-CoV-2``<br>
+* Select ``SARS-CoV-2 sequences``<br>
 * Click on the ``Protein`` tab (since we are looking for the spike protein)
 
 Under the ``Refine Results`` menu (to your left)
@@ -957,12 +957,14 @@ Once you have selected all your sequences:
 
 * Check that under the **Protein** tab you get the correct number of proteins to download
 * Select all the proteins 
-* Click on the ``Download`` drop down menu (at the top left of the page)
+* Click on the ``Download Results``
 * Under **Sequence data (FASTA format)** select ``Protein`` 
+* Click on ``Next``
 * Select ``Download Selected Records``
+* Click on ``Next``
 * Select ``Build custom``
 * Select ``GenBank Title`` on the right panel and click ``Remove``
-* Select ``Geo Location``, ``Isolation Source`` and ``Collection Date`` <br>
+* Select ``Geo Location``, ``tissue/Specimen/Source`` and ``Collection Date`` <br>
   This will help you to identify your sequences in the alignment and phylogenetic tree.
   If for example, you don't care about the **Collection Date** you can skip it
 * Click ``Add``  
@@ -992,7 +994,7 @@ Now you are ready to investigate the phylogenetic relationship of your selected 
 
 </details><br>-->
 
->Q33. Are there any mutations in any of the 2 motifs involved in the interaction with human ``ACE2`` ? (``GGNYN`` AND ``YQAGSTPCNGVEGF``). Include a screenshot
+>Q33. Are there any mutations in any of the 2 motifs involved in the interaction with human ``ACE2``? (``GGNYN`` AND ``YQAGSTPCNGVEGF``). Include a screenshot
 
 >Q34. Are there a lot of differences among your sequences? or are they fairly similar?. Include a screenshot
 
