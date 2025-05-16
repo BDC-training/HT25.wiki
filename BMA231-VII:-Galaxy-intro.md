@@ -61,7 +61,7 @@ Wait until the data has been uploaded
 You will see that your job was added on the ``History panel`` to your right
 
 <details><summary>Click to expand</summary>
-<img src="https://github.com/bcfgothenburg/Images/blob/master/galaxy_2_2024.png"><br><br>
+<img src="https://github.com/bcfgothenburg/Images/blob/master/galaxy_2_2024.png" width="20%"><br><br>
 </details>
 
 
@@ -94,7 +94,7 @@ Set the following parameters as indicated:
 
    3. **Protein query sequence(s)?** --> ``X: xlaev_unknown.fasta``
    4. **Subject database/sequences** --> ``Locally installed BLAST database``
-   5. **Protein BLAST database** --> ``SwissProt (22 Jan 2018)``
+   5. **Protein BLAST database** --> ``SwissProt (13 Oct  2024)``
    6. **Type of BLAST** --> ``blastp - Traditional BLASTP to compare a protein query to a protein database``
    7. **Output format** --> ``Tabular (select which columns)``
    8. **Other identifier columns** --> ``stitle = Subject Title``
@@ -118,16 +118,16 @@ Set the following parameters as indicated:
 
 # Homologues extraction
 
-Now we will extract the sequences to make a phylogenetic comparison. To do this we need the identifiers which are in the second column. Furthermore, if we use the ``pipe`` as separator, we can directly target the Uniprot Identifier that is in the 4th position (gi|120521|sp|**<u>P17663.2</u>**|FRIHB_XENLA). Let's use this:
+Now we will extract the sequences to make a phylogenetic comparison. To do this we need the identifiers which are in the second column. Furthermore, if we use the ``pipe`` as separator, we can directly target the Uniprot Identifier that is in the 2nd position (sp|**<u>P17663.2</u>**|). Let's use this:
 
 1. Search for ``cut`` in the ``Tools panel``
 2. Click on the ``Cut columns from a table`` tool
 
 Set the following parameters as indicated:
 
-   3. **Cut columns** --> ``c4``
+   3. **Cut columns** --> ``c2``
    4. **Delimited by** --> ``Pipe``
-   5. **From** --> Select ``X: blastp xlaev_unknown.fasta vs 'swissprot_2018-01-22'``
+   5. **From** --> Select ``X: blastp xlaev_unknown.fasta vs 'swissprot_2024-10-13'``
    6. Click ``Run Tool``
    
       <details><summary>Click to expand</summary>      
@@ -152,9 +152,9 @@ Some programs do not allow duplicates, so let's remove them. First we need to so
 
 Set the following parameters as indicated:
 
-   3. **Sort Dataset** --> ``X: cut fon data X``
+   3. **Sort Query** --> ``X: cut fon data X``
    4. **on column** --> ``Column: 1``
-   5. **wwith flavor** --> ``Alphabetical sort``
+   5. **Flavor** --> ``Alphabetical sort``
    6. Click ``Run Tool``
    
       <details><summary>Click to expand</summary>      
@@ -185,7 +185,7 @@ Set the following parameters as indicated:
 
    3. **Type of BLAST database** --> ``Protein``
    4. **Subject database/sequences** --> ``Locally installed BLAST database``
-   5. **Protein BLAST database** --> ``SwissProt (22 Jan 2018)``
+   5. **Protein BLAST database** --> ``SwissProt (13 Oct 2024)``
    6. **Type of identifier list** --> ``From file``
    7. **Sequence identifier(s)** --> ``X: Unique lines on data X``
    8. Click ``Run Tool``
@@ -209,9 +209,9 @@ MAFFT is a program similar to ClustalW/O. It will help us to create a multiple s
 
 Set the following parameters as indicated:
 
-   3. **Sequences to align** --> ``X: Sequences from blastdbmcd 'swissprot_2018-01-22'``
-   4. **Data type** --> ``Amino acids``
-   5. **MAFFT flavour** --> ``auto`` 
+   3. **Sequences to align** --> ``X: Sequences from blastdbmcd 'swissprot_2024-10-13'``
+   4. **Type of sequences** --> ``Amino acids``
+   5. **MAFFT flavour** --> ``Auto`` 
    6. Click ``Run Tool``
    
       <details><summary>Click to expand</summary>
@@ -305,4 +305,4 @@ Look for the following sequences:
 ***
 
 
-_Developed by Marcela Dávila, 2021. Updated by Marcela Dávila, 2023_
+_Developed by Marcela Dávila, 2021. Updated by Marcela Dávila, 2023, 2025_
