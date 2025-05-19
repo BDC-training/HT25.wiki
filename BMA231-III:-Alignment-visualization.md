@@ -54,14 +54,16 @@ ADK, exons 5 and 6
 </details><br>
 -->
 
-Hover over or click on one of the reads. You will see a window with read information including read name, mapping quality (MAPQ), position where the read is mapped, how different parts of the read is mapped (important when looking for structural variants), information where the mate is mapped etc. You can toggle off an on this feature by clicking the yellow speech bubble.
+Hover over or click on one of the reads. You will see a window with read information including read name, mapping quality (MAPQ), position where the read is mapped, how different parts of the read are mapped (important when looking for structural variants), information where the mate is mapped etc. You can toggle off an on this feature by clicking the yellow speech bubble.
 
 <img src="https://github.com/bcfgothenburg/Images/blob/master/igv_ans_2.png" width="50%">
 
 
 ```{console}
-If by accident you loaded a different version of the human genome, you will see a lot of colors, which represent mutations. Remember always to 
-use the same version of the genome across all the analyses. For example, if your analysis was done using hg37/hg19 and you
+If by accident you loaded a different version of the human genome, 
+you will see a lot of colors, which represent mutations. Remember 
+always to use the same version of the genome across all the analyses. 
+For example, if your analysis was done using hg37/hg19 and you
 load the alignment using version hg38, you will see the following:
 ```
 <img src="https://github.com/bcfgothenburg/Images/blob/master/igv_ans_4.png" width="50%">
@@ -122,7 +124,7 @@ distance.<br>
 
 - ``view as pairs``- Link pairs together displayed with a band connecting them.
 
->Q2. Find a region with an read displaying an insert size larger than expected. Take a screenshot with the read pair linked. Hint: Remember to browse the alignment.
+>Q2. Find a region with a read displaying an insert size larger than expected. Take a screenshot with the read pair linked. Hint: Remember to browse the alignment.
 
 
 ## Single Nucleotide Variants
@@ -197,10 +199,10 @@ Another type of SNVs are insertions and deletions, these can also be visualized 
 
 >Q5. Identify any deletion and take a screenshot. What sequence has been deleted?
 
+<!--
 ## Splice variants
 
-Alternative splicing is an alternative splicing process during gene expression that allows a single gene to code for multiple proteins. They may differ  in the presence or absence of one or more exo
-n, in the length of an exon, etc. To visualize the different splice variants:
+Alternative splicing is an alternative splicing process during gene expression that allows a single gene to code for multiple proteins. They may differ  in the presence or absence of one or more exon, in the length of an exon, etc. To visualize the different splice variants:
 
 * ``right-click`` on the **RefSeq Genes track**
 * Select ``Expanded``
@@ -216,14 +218,14 @@ n, in the length of an exon, etc. To visualize the different splice variants:
 
 
 >Q6. Browse the alignment and identify a gene, where not all its splice variants are targeted (not sequenced)?  Include a screenshot
-<!--
+
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 ![](https://github.com/bcfgothenburg/Images/blob/master/igv_ans_10.png)
 
 </details><br>
--->
+
 >Q7. Are microRNAs or other long non-coding RNAs targeted? Hint: Remember that microRNAs are annotated as ``mir-..`` and lncRNA are annotated as ``lnc...``. You could of course google some names.  Include a screenshot
 
 <!--
