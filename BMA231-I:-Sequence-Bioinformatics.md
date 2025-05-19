@@ -1026,7 +1026,7 @@ There are not that many mutations, however this exemplifies the high mutation ra
 ### Home: [Next Generation Sequencing Analysis with clinical applications](https://github.com/BDC-training/HT25/wiki/Home/_edit) 
 ***
 
-_Developed by Marcela Dávila, 2021. Modified by Marcela Dávila, 2022_
+_Developed by Marcela Dávila, 2021. Modified by Marcela Dávila, 2022, 2025_
 
 
 
