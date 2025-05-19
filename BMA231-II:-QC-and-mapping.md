@@ -371,7 +371,7 @@ Since it is difficult to visualize this data, let's create first some statistics
    * Click on the tool
    * Set the following parameters as indicated:
 
-     * **BAM File to report statistics of?**
+     * **BAM File to report statistics of**
      * Select the icon for ``Multiple datasets``
      * Select both alignments --> ``Map with BWA-MEM on data X: (mapped reads in BAM format)`` and ``RNA STAR on data X and data X: mapped.bam``
    * Click ``Run Tool``
