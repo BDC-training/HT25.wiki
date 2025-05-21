@@ -161,7 +161,7 @@ You will see that there are more chromosomes than the canonical ones (chr1..chrX
   * **Configure filters** 
       * **Filter by regions** --> ``Regions from BED file``
       * **Filter by intervals in a bed file** --> ``GRCh80_90.bed``
-  * Click **Execute**
+  * Click **Run Tool**
 
      <details>
         <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -181,7 +181,7 @@ When dealing with variant calling, an important step is to identify possible PCR
       * Select the icon for ``Multiple datasets``
       * Select both alignments --> ``*Samtools view on data X and data X_: filtered alignments``
   * **Is this paired-end or single end data** --> ``BAM is paired-end``
-  * Click **Execute**
+  * Click **Run Tool**
 
      <details>
         <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -215,7 +215,7 @@ When calling indels, it is important to homogenize the positional distribution o
       * Select the icon for ``Multiple datasets``
       * Select both alignments --> ``RmDup on data X``
   * **Using reference genome** --> ``Human Dec. 2013 (GRCh38/hg38) (hg38)``
-  * Click **Execute**
+  * Click **Run Tool**
 
     <details>
       <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -246,7 +246,7 @@ You will get 1 output file per alignment: ``BamLeftAlign on data X``
   * **Read coverage** --> ``Specify coverage options``
       * **Require at least this coverage to process a site** --> ``10``
   * **Choose parameter selection level** --> ``Simple diploid calling with filtering and coverage``
-  * Click **Execute**
+  * Click **Run Tool**
     <details>
       <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
         <img src="https://github.com/bcfgothenburg/Images/blob/master/masters_exome_10_2024.png" width="100%">      
@@ -326,7 +326,7 @@ Then, we select only the variants that are within the canonical chromosomes with
        * Select both VCF files -- ``FreeBayes on data X (variants)``
     * **BED dataset or an interval to intersect with** -- ``BED``
     * **Select BED dataset** -- ``GRCh38_90.bed``
-    * Click **Execute**
+    * Click **Run Tool**
   
        <details>
           <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -362,7 +362,7 @@ We can set up thresholds on different statistics like sequencing depth, allele b
     * **more filters** 
        * **Select the filter type** --> ``Info filter (-f)``
        * **Specify filtering value** --> ``DP > 19``
-    * Click **Execute**
+    * Click **Run Tool**
 
        <details>
          <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
