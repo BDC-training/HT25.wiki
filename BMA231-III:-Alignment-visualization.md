@@ -199,7 +199,6 @@ Another type of SNVs are insertions and deletions, these can also be visualized 
 
 >Q5. Identify any deletion and take a screenshot. What sequence has been deleted?
 
-<!--
 ## Splice variants
 
 Alternative splicing is an alternative splicing process during gene expression that allows a single gene to code for multiple proteins. They may differ  in the presence or absence of one or more exon, in the length of an exon, etc. To visualize the different splice variants:
@@ -228,14 +227,14 @@ Alternative splicing is an alternative splicing process during gene expression t
 
 >Q7. Are microRNAs or other long non-coding RNAs targeted? Hint: Remember that microRNAs are annotated as ``mir-..`` and lncRNA are annotated as ``lnc...``. You could of course google some names.  Include a screenshot
 
-<!--
+
 <details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 ![](https://github.com/bcfgothenburg/Images/blob/master/igv_ans_11.png)
 
-</details><br>
--->
+</details>
+
 
 ## Gapped alignment
 
