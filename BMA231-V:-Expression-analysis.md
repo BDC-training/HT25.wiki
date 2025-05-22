@@ -190,7 +190,7 @@ and we see here that it is due to too short reads
 # Gene counts
 
 
-For this part, you will be using [Galaxy](https://galaxyproject.eu/).
+For this part, you will be using [Galaxy](https://usegalaxy.eu/).
 
 * Log in into your account
 * Create a history called ``RNAseq practical``. You do this in the right ``History panel``.
@@ -227,7 +227,7 @@ You will be analyzing only 4 of the 21 samples with data from chr18, since we ju
 
 * the distribution of reads across known gene features (``Read distribution``), 
 * check if there is any bias in coverage (``Gene body coverage``) and, 
-* check the strandness (``Infer  Experiment``)
+* check the strandness (``Infer Experiment``)
 
 which will help us to correctly set the parameters when we do the gene counting. And then we'll gather results with ``MultiQC``.
 
@@ -467,7 +467,7 @@ Now we need to merge both tables:
   * **Join** --> ``Column join on data X, data X, and others``
   * **using column** --> ``Column: 1`` (GeneID column)
   * **with** --> ``annotateMyIds on data X: Annotated IDS``
-  * **and column** --> ``Column 1: Entrez`` (EntrezID)
+  * **and column** --> ``Column 1`` (EntrezID)
   * **Keep lines of first input that do not join with second input** --> ``Yes``
   * **Keep lines of first input that are incomplete** --> ``No``
   * **Fill empty columns** --> ``No``
@@ -1626,4 +1626,4 @@ EnhancedVolcano(res,                                  # data to plot
 ***
 
 
-_Developed by Marcela Dávila, 2021. Modified by Marcela Dávila, 2022. Updated by Marcela Dávila, 2023. Updated by Marcela Dávila, 2024._
+_Developed by Marcela Dávila, 2021. Modified by Marcela Dávila, 2022. Updated by Marcela Dávila, 2023. Updated by Marcela Dávila, 2024, 2025._
