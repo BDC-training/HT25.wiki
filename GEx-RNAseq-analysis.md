@@ -29,7 +29,7 @@ Next generation sequencing data needs to be processed in order to be used and an
 </tr>
 </table>
 
-After this point, we can do different types of analysis, like differential expression, pathway analysis, etc. The data you will be analyzing was already per-processed following this steps. If you have any questions just ask!
+After this point, we can do different types of analysis, like differential expression, pathway analysis, etc. The data you will be analyzing was already pre-processed following this steps. If you have any questions just ask!
 
 ## Install and load packages
 
