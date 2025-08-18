@@ -902,12 +902,12 @@ Go to the [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/) portal.
 
 Under the ``Refine Results`` menu (to your left)
 
-* Locate **Has Proteins**
+* Locate **Has Proteins** under **Genome Organization**
     * Click on the ``+`` sign
     * Type ``surface glycoprotein`` 
     * Select the suggestion: ``surface glycoprotein``
 
-* Under **Nucleotide Completeness** 
+* Locate **Nucleotide Completeness** under **Sequence Quality**
     * Click on the ``+`` sign
     * Select ``complete`` 
 
