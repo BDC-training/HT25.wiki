@@ -84,30 +84,29 @@ link: https://guse.sharefile.eu/d-s1c544a680044a99a
     Save the path to this folder into a variable that you call `readdir`
 
 
-<!-- end list -->
-
-
-    <details>
-    <summary>Solution</summary>
+<details>
+<summary>Solution</summary>
   
   
-    ```R
+```R
     
-    readdir <- "dataAffy"
+readdir <- "dataAffy"
 
-    ```
-    </details>
+```
+</details>
 
 
-    <details>
-    <summary>Solution</summary>
+<details>
+<summary>Solution</summary>
   
   
-    ```R
-    readdir <- "dataAffy"
+```R
+readdir <- "dataAffy"
+```
+</details>
 
-    ```
-    </details>
+
+<!-- end list -->
 
 
 3.  Open a new (R-script or) Rmarkdown file in R and save it in your working
