@@ -227,9 +227,24 @@ normalize and background arguments, and you will still get an
 `ExpressionSet` object that you can use in limma functions.
 
 1.  Apply the `rma()` function to your raw data both with and without
-    normalization and background correction, and save it as two new
+    normalization and background correction, and save it as two (or four) new
     variables with suitable
     names
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    esetRaw<- oligo::rma(rawData,background=FALSE, normalize=FALSE)
+    esetN  <- oligo::rma(rawData,background=FALSE, normalize=TRUE)
+    esetB  <- oligo::rma(rawData,background=TRUE, normalize=FALSE)
+    esetBN <- oligo::rma(rawData,background=TRUE, normalize=TRUE)
+
+
+    ```
+    </details>
+
 
 <!-- end list -->
 
