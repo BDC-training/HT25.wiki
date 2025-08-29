@@ -537,6 +537,34 @@ data\!
     3.  How many probes that have significant adjusted p-values on the
         0.05 level, for each of the 4 contrasts? Write these values in
         your report.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    n <-nrow(fit2) #total number of probes
+    tt1 <- topTable(fit2,coef = "CDvsUCforInfl", adjust="BH", number=n)
+    tt2 <- topTable(fit2,coef = "CDvsUCforNonInfl", adjust="BH", number=n)
+    tt3 <- topTable(fit2,coef = "InflvsNonInflforCD", adjust="BH", number=n)
+    tt4 <- topTable(fit2,coef = "InflvsNonInflforUC", adjust="BH", number=n)
+
+    ```
+    </details>
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    sum(tt1$adj.P.Val<0.05)
+    sum(tt2$adj.P.Val<0.05)
+    sum(tt3$adj.P.Val<0.05)
+    sum(tt4$adj.P.Val<0.05)
+
+    ```
+    </details>
+
     
 <!-- end list -->
 2.  The `decideTests()` function returns a 0 for each non-significant
@@ -548,6 +576,24 @@ data\!
     3.  Now also use the function `vennDiagram()` to see how many genes
         are common in the different comparisons. The input to the
         vennDiagram function is the results matrix you created above. Include your venn diagram in your report.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    results <- decideTests(fit2)
+    apply(results,2,table)
+    # or ...
+    table(results[,1])
+    table(results[,2])
+    table(results[,3])
+    table(results[,4])
+    vennDiagram(results)
+
+    ```
+    </details>
+
 
 <!-- end list -->
 3.  The `volcanoplot()` function can be used to create a volcano plot.
