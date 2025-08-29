@@ -192,6 +192,24 @@ head(targets)
         you can use this together with the `sampleNames` argument to
         give the samples proper names.
 
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    library(oligo)
+    rawData<- read.celfiles(filenames = file.path(readdir,targets$FileName), 
+                            verbose = FALSE)
+
+    rawData<- read.celfiles(filenames = file.path(readdir,targets$FileName), 
+                            sampleNames = targets$Name,
+                            verbose = FALSE)
+
+
+    ```
+    </details>
+
+
 >**Q2. Describe the dataset that you have just read into R. Your
     description should include: array annotation, sample size, number of probes, study design, which groups are present in the dataset, is it a
         paired or unpaired design?**
