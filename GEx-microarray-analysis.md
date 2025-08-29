@@ -407,11 +407,33 @@ data\!
       ```
       design <- model.matrix(~ 0 + ... )
       ```
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    design <- model.matrix(~0+Treat)
+    ```
+    </details>
+
+
       3.  Change the column names of the design matrix to “CD.infl”,
         “CD.nInfl”, “UC.infl” and “UC.nInfl”
       ```
       colnames(design) <- c( ... )
       ```
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    design <- model.matrix(~0+Treat)
+    ```
+    </details>
+
+
 2.  Create a contrast matrix with 4 contrasts with the `makeContrasts()`
     function. You need to create one contrast for CD.infl-UC.infl, one
     for CD.nInfl-UC.nInfl, one for CD.infl-CD.nInfl and one for
