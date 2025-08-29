@@ -96,15 +96,6 @@ readdir <- "dataAffy"
 </details>
 
 
-<details>
-<summary>Solution</summary>
-  
-  
-```R
-readdir <- "dataAffy"
-```
-</details>
-
 
 <!-- end list -->
 
@@ -119,6 +110,16 @@ readdir <- "dataAffy"
       - Use `dir()` to take a look at what files are in your current
         working directory.
       - Use `dir()` to see what files are in the “dataAffy” folder.
+
+<details>
+<summary>Solution</summary>
+  
+  
+```R
+dir()
+dir(readdir)
+```
+</details>
 
 5.  All files with a .CEL ending are data files, and the `targets.txt`
     file is our targets file.
@@ -135,6 +136,16 @@ readdir <- "dataAffy"
     the arguments.
 
 <!-- end list -->
+
+
+<details>
+<summary>Solution</summary>
+  
+  
+```R
+targets<-readTargets("targets.txt", path=readdir)
+```
+</details>
 
 ``` r
 targets<-readTargets("targets.txt", path=readdir)
