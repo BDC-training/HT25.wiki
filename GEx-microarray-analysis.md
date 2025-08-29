@@ -315,6 +315,17 @@ which genes we have in our dataset.
 Take a look at the head of the feature data from your background corrected and normalized data
 set.
 
+<details>
+<summary>Solution</summary>
+  
+  
+```R
+head(fData(esetBN))
+
+```
+</details>
+
+
 ``` r
 head(fData(esetBN))
 ```
