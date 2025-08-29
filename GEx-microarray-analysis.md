@@ -85,6 +85,20 @@ link: https://guse.sharefile.eu/d-s1c544a680044a99a
 
 
 <!-- end list -->
+
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    
+    readdir <- "dataAffy"
+
+    ```
+    </details>
+
+
     <details>
     <summary>Solution</summary>
   
