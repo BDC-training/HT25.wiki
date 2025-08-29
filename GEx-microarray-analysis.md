@@ -438,23 +438,83 @@ data\!
     function. You need to create one contrast for CD.infl-UC.infl, one
     for CD.nInfl-UC.nInfl, one for CD.infl-CD.nInfl and one for
     UC.infl-UC.nInfl.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    cm <- makeContrasts(CDvsUCforInfl    = CD.infl-UC.infl, 
+                        CDvsUCforNonInfl = CD.nInfl-UC.nInfl,
+                        InflvsNonInflforCD = CD.infl-CD.nInfl, 
+                        InflvsNonInflforUC = CD.infl-CD.nInfl, levels=design)
+    ```
+    </details>
+
 3.  Since we need to make comparisons both within and between subjects,
     it is necessary to treat Patient as a random effect. This can be
-    done in limma using the `duplicateCorrelationfunction`. Remember to
+    done in limma using the `duplicateCorrelation()` function. Remember to
     use the argument `block=` to specify which measurements are from the
     same individual.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    corfit <- duplicateCorrelation(esetBNfiltered,design,
+                               block=targets$Individual)
+    corfit$consensus
+
+    ```
+    </details>
+
+
 4.  Fit the linear models with the `lmFit()` functions using your
     normalized data and the design matrix as input. Save the result in a
     variable. Again here you need to specify the argument `block=`, and
     the argument `correlation=` with the correlation you just
     calculated.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    fit <- lmFit(esetBNfiltered, design, block = targets$Individual,
+                 correlation = corfit$consensus)
+
+    ```
+    </details>
+
+
 5.  Compute coefficients and errors with `contrasts.fit()`. Use your
     linear fit and the contrast matrix as input. Store the results in a
     variable.
 
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    fit2 <- contrasts.fit(fit, cm)
+    ```
+    </details>
+
+
 6.  Finally use the `eBayes()` function to calculate moderated
     t-statistics for the linear models and store the results in
     a variable.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    fit2 <- eBayes(fit2)
+    ```
+    </details>
+
 
 >**Q5. Above you are doing 4 comparisons, which comparisons are
     paired/unpaired?**
