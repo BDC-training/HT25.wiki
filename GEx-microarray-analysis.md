@@ -35,6 +35,20 @@ BiocManager::install(c("limma", "oligo","annotate",
 
 2.  Load all the packages using the function `library()`.
 
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    library(limma)
+    library(oligo)
+    library(annotate)
+    library(hugene10sttranscriptcluster.db)
+
+    ```
+    </details>
+
+
 >**Q1. Use the function `sessionInfo()` to see which versions you are
     using of the R packages. Write which versions of the above packages
     you are using in your report.**
@@ -55,6 +69,16 @@ link: https://guse.sharefile.eu/d-s1c544a680044a99a
     2.  Create a new folder on your computer where you will save this
         exercise. Use `setwd()` to set this folder to your current
         working directory.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    setwd("~/RProjects/Microarray")
+
+    ```
+    </details>
 
 2.  Put the folder `dataAffy` in the project folder that you created.
     Save the path to this folder into a variable that you call `readdir`
