@@ -257,6 +257,21 @@ normalize and background arguments, and you will still get an
         function to create one boxplot for each of your two
         ExpressionSet objects. Also use the main argument to set
         suitable titles to the two plots.
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    library(magrittr)
+
+    esetRaw %>% exprs() %>% boxplot(., las=2,main="raw Data")
+    esetBN  %>% exprs() %>% boxplot(., las=2,main= "Normalized data")
+
+    ```
+    </details>
+
+
     * At the top of the plot window in RStudio there is a button called Export that you can use to save your plots. When you write your code in a rmarkdown file figures will be included in the resulting word/pdf/html file.
     * Add the boxplots of both your data sets (with and without background correction and/or normalization) to your report.
 
@@ -268,6 +283,21 @@ normalize and background arguments, and you will still get an
         ExpressionSet objects, use the `col` argument to label the
         patient groups and/or phenotypes in different colors.
       - *Include the two MDSplots in your report.*
+
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    plotMDS(esetRaw, 
+        col=targets$disease %>% as.factor() %>% as.numeric())
+    plotMDS(esetBN,  
+        col=targets$disease %>% as.factor() %>% as.numeric())
+    plotMDS(esetBN,  
+        col=targets$phenotype %>% as.factor() %>% as.numeric())
+
+    ```
+    </details>
 
 >**Q3. Write a comment in your report about the differences you can see
     before and after normalization and background correction.**
