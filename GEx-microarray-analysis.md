@@ -326,17 +326,20 @@ head(fData(esetBN))
 </details>
 
 
-``` r
-head(fData(esetBN))
-```
 
 As you saw, the feature data is currently empty but you can get the row
-names with the function
-    `rownames()`:
+names with the function `rownames()`.
 
-``` r
+<details>
+<summary>Solution</summary>
+  
+  
+```R
 rownames(head(fData(esetBN)))
+
 ```
+</details>
+
 
 The row names tell you the names of the probes. They are not very
 informative, but currently this is all you know about the probes.
