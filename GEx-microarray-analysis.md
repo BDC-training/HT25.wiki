@@ -362,17 +362,17 @@ fData(esetBN) <- data.frame(Symbol = Symbol)
     again on your normalized data to see the the gene names of your
     first probes.
 
-<details>
-<summary>Solution</summary>
+    <details>
+    <summary>Solution</summary>
   
   
-```R
-esetBN %>% fData() %>% head()
-# or
-head(fData(esetBN))
+    ```R
+    esetBN %>% fData() %>% head()
+    # or
+    head(fData(esetBN))
 
-```
-</details>
+    ```
+    </details>
 
 4.  Here you can see that we have a lot of `NA`s, which means that not
     all probes for this array is associated with a known gene. We will
