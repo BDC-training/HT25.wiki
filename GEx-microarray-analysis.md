@@ -85,10 +85,16 @@ link: https://guse.sharefile.eu/d-s1c544a680044a99a
 
 
 <!-- end list -->
+    <details>
+    <summary>Solution</summary>
+  
+  
+    ```R
+    readdir <- "dataAffy"
 
-``` r
-readdir <- "dataAffy"
-```
+    ```
+    </details>
+
 
 3.  Open a new (R-script or) Rmarkdown file in R and save it in your working
     directory (Microarray).
