@@ -216,8 +216,18 @@ ggplot(aes(x = Condition, y = delta_Ct, fill = Condition)) +
     geom_jitter(width = 0.1, alpha = 0.6, size = 1.5) +
     facet_wrap(~ Gene, scales = "free_y") + 
     theme_classic()
+
+  # Note: If you would like to have an indication of significance in the plot, you can use the ggpubr package.
+  merged_ct_data %>%
+  ggplot(aes(x = Condition, y = delta_Ct, fill = Condition)) +
+    geom_boxplot(alpha = 0.7) +
+    geom_jitter(width = 0.1, alpha = 0.6, size = 1.5) +
+    facet_wrap(~ Gene, scales = "free_y") + 
+    theme_classic() +
+    geom_pwc(method="t.test", label="p")
   ```
-Note: If you would like to have an indication of significance in the plot, you can use the ggpubr package.
+
+
 
 </details>
 
