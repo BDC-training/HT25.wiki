@@ -221,5 +221,29 @@ Note: If you would like to have an indication of significance in the plot, you c
 
 </details>
 
+# Standard curve
+Exercise: Standard Curve Data Import & Plotting ---
+
+```r
+standard_curve_data <- read.csv("standard_curve_data.csv")
+
+head(standard_curve_data)
+ ```
+
+Exercise: Plot
+```r
+standard_curve_data %>%
+ggplot(aes(x = Log_Quantity, y = Ct_Value)) +
+  geom_point(aes(color = factor(Dilution_Factor)), size = 3) +
+  geom_smooth(method = "lm", se = FALSE, color = "darkblue", linetype = "dashed") +
+  labs(
+    x = "Log10(Initial Quantity)",
+    y = "Ct Value",
+    color = "Dilution Factor"
+  ) +
+  theme_minimal() +
+  scale_color_viridis_d()
+```
+
 ***
 _Developed by Björn Andersson and Jari Martikainen, 2025._
