@@ -3,7 +3,7 @@ _Course: HT25 Gene expression analysis using R (SC00034)_
 
 ## Background 
 PCR is typically used to measure the amount of gene transcripts or double-stranded DNA in a sample and is used for both diagnostic and basic research. 
-In these exercises we will assess efficiency and quantify gene expression of a target gene ``c-myc``, normalized by a ``control GAPDH`` in kidney samples relative to the brain samples. We will use the ΔΔCT method to get the relative quantification and we will also compare the expression between groups.
+In these exercises we will quantify gene expression of target genes normalized by housekeeping genes. We will use the ΔΔCT method to get the relative quantification and we will also compare the expression between groups.
 
 ## Getting started
 
