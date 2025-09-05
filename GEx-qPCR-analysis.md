@@ -180,9 +180,8 @@ Exercise: Visualizing Relative Gene Expression with Bar Plots ---
                       ymax = mean_fold_change + sd_fold_change),
                   position = position_dodge(width = 0.7), width = 0.2) +
     labs(
-      title = "Mean Relative Gene Expression by Condition",
       x = "Gene",
-      y = "Relative Expression (Fold Change)"
+      y = "Fold change"
     ) +
     theme_minimal()
   ```
