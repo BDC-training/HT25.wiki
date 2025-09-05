@@ -221,7 +221,7 @@ Note: If you would like to have an indication of significance in the plot, you c
 
 </details>
 
-# Standard curve
+## Standard curve
 Exercise: Standard Curve Data Import & Plotting ---
 
 ```r
