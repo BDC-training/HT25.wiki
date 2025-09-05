@@ -141,7 +141,7 @@ Exercise: Calculate delta-delta Ct (ΔΔCt) using the code below
     mutate(delta_delta_Ct = delta_Ct - mean_delta_Ct_control)
   ```
 
-Exercise: Calculate the relative gene expression (Fold Change)
+Exercise: Calculate the relative gene expression (fold change) using the formula: fold change = 2^-ΔΔCT. Pipe the data frame `delta_delta_ct_data` to `mutate` and create a variable `fold_change` using the formula. 
 
 <details>
   <summary>Solution</summary>
@@ -154,23 +154,19 @@ Exercise: Calculate the relative gene expression (Fold Change)
 </details>
 
 
-Exercise: Summarizing Fold Change for Visualization ---
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```r
+Exercise: Before performing a statistical test it is always a good idea to visualize the data to check that everything looks good. For qPCR we can plot summary data in a bar plot. To create the summary data use the code below
+ 
+```r
 summarized_expression <- delta_delta_ct_data %>%
   group_by(Gene, Condition) %>%
   summarise(
     mean_fold_change = mean(fold_change),
     sd_fold_change = sd(fold_change)) %>%
   ungroup
-  ```
-</details>
+```
 
-Exercise: Visualizing Relative Gene Expression with Bar Plots ---
+
+and to plot the summary data use the code below:
 
   ```r
   summarized_expression %>% 
@@ -186,7 +182,9 @@ Exercise: Visualizing Relative Gene Expression with Bar Plots ---
     theme_minimal()
   ```
 
-Exercise: Performing Statistical Comparisons (t-tests) ---
+as usual you can use `?` and the name of the function (e.g `?geom_bar`) to get more info and see examples.
+
+Exercise: Perform a statistical test comparing the ΔCT values between conditions. Use the data frame `merged_ct_data` and perform t-test using `t_test()` function from the `rstatix` package. To do this for each gene start with `group_by(Gene)` before piping to `t_test()`
 
 <details>
   <summary>Solution</summary>
@@ -195,20 +193,18 @@ Exercise: Performing Statistical Comparisons (t-tests) ---
   ```r
   stat_results <- merged_ct_data %>%
     group_by(Gene) %>%
-    t_test(delta_Ct ~ Condition) %>%
-    adjust_pvalue(method = "bonferroni") # Adjust p-values for multiple comparisons
+    t_test(delta_Ct ~ Condition)
 
   print(stat_results)
   ```
 </details>
 
   
-Exercise: Boxplots 
+Exercise: Use boxplots to visualize the distribution of ΔCT between conditions in `merged_ct_data`
 
 <details>
   <summary>Solution</summary>
-  
-  
+
   ```r
 merged_ct_data %>%
 ggplot(aes(x = Condition, y = delta_Ct, fill = Condition)) +
@@ -226,21 +222,21 @@ ggplot(aes(x = Condition, y = delta_Ct, fill = Condition)) +
     theme_classic() +
     geom_pwc(method="t.test", label="p")
   ```
-
+</details>
 
 
 </details>
 
-## Standard curve
-Exercise: Standard Curve Data Import & Plotting ---
+## If you have time: Look at the examples for working with a standard curve
 
+Read in data:
 ```r
 standard_curve_data <- read.csv("standard_curve_data.csv")
 
 head(standard_curve_data)
  ```
 
-Exercise: Plot
+Plot the standard curve:
 ```r
 standard_curve_data %>%
 ggplot(aes(x = Log_Quantity, y = Ct_Value)) +
@@ -255,7 +251,7 @@ ggplot(aes(x = Log_Quantity, y = Ct_Value)) +
   scale_color_viridis_d()
 ```
 
-Exercise 14: Calculating PCR Efficiency from the Standard Curve Slope ---
+Calculating PCR Efficiency from the standard curve slope using the `lm()` function:
 
 ```r
 lm_model <- lm(Ct_Value ~ Log_Quantity, data = standard_curve_data)
@@ -267,16 +263,9 @@ slope <- coef(lm_model)["Log_Quantity"]
 efficiency <- (10^(-1/slope)) - 1
 efficiency_percentage <- efficiency * 100
 
-# Slope of the standard curve:
-round(slope, 3)))
-# Calculated PCR Efficiency:
-round(efficiency_percentage, 2)
-
-# --- Exercise 15: Interpreting PCR Efficiency and R-squared ---
-r_squared <- summary(lm_model)$r.squared
-
-# "R-squared of the standard curve:
-round(r_squared, 3)
+# Print slope and efficiency percentage
+print(slope)
+print(efficiency_percentage)
 ```
 
 
