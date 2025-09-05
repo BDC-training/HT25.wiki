@@ -237,7 +237,7 @@ ggplot(aes(x = Log_Quantity, y = Ct_Value)) +
   geom_point(aes(color = factor(Dilution_Factor)), size = 3) +
   geom_smooth(method = "lm", se = FALSE, color = "darkblue", linetype = "dashed") +
   labs(
-    x = "Log10(Initial Quantity)",
+    x = "log10(Initial Quantity)",
     y = "Ct Value",
     color = "Dilution Factor"
   ) +
