@@ -210,8 +210,8 @@ Exercise: Boxplots
   
   
   ```r
-delta_ct_data %>%
-ggplot(aes(x = Condition, y = Delta_Ct, fill = Condition)) +
+merged_ct_data %>%
+ggplot(aes(x = Condition, y = delta_Ct, fill = Condition)) +
     geom_boxplot(alpha = 0.7) +
     geom_jitter(width = 0.1, alpha = 0.6, size = 1.5) +
     facet_wrap(~ Gene, scales = "free_y") + 
