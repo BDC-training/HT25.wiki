@@ -193,10 +193,10 @@ Exercise: Performing Statistical Comparisons (t-tests) ---
   
   
   ```r
-  stat_results <- delta_ct_data %>%
+  stat_results <- merged_ct_data %>%
     group_by(Gene) %>%
-    t_test(Delta_Ct ~ Condition) %>%
-    adjust_pvalue(method = "bonferroni") %>% # Adjust p-values for multiple comparisons
+    t_test(delta_Ct ~ Condition) %>%
+    adjust_pvalue(method = "bonferroni") # Adjust p-values for multiple comparisons
 
   print(stat_results)
   ```
