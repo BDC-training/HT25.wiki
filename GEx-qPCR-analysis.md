@@ -245,5 +245,30 @@ ggplot(aes(x = Log_Quantity, y = Ct_Value)) +
   scale_color_viridis_d()
 ```
 
+Exercise 14: Calculating PCR Efficiency from the Standard Curve Slope ---
+
+```r
+lm_model <- lm(Ct_Value ~ Log_Quantity, data = standard_curve_data)
+
+# Extract the slope
+slope <- coef(lm_model)["Log_Quantity"]
+
+# Calculate PCR efficiency
+efficiency <- (10^(-1/slope)) - 1
+efficiency_percentage <- efficiency * 100
+
+# Slope of the standard curve:
+round(slope, 3)))
+# Calculated PCR Efficiency:
+round(efficiency_percentage, 2)
+
+# --- Exercise 15: Interpreting PCR Efficiency and R-squared ---
+r_squared <- summary(lm_model)$r.squared
+
+# "R-squared of the standard curve:
+round(r_squared, 3)
+```
+
+
 ***
 _Developed by Björn Andersson and Jari Martikainen, 2025._
