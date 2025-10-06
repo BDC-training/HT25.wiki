@@ -925,7 +925,7 @@ A histogram shows the distribution of the data points. This graph is widely used
 
 As shortly mentioned before, to meet statistical assumptions the data should be close to a normal distribution. To achieve this, we need to transform our data using an adequate technique, like log-ing the data, using the square-root or the reciprocal transformation, among so many others. As our data is a little skewed, we use the Log transformation.
 
-* Use `log2()` with `expr_data` as argument and save it in a variable called `log_expr_data`
+* Use `log2()` with `expr_data` as argument and save it in a variable called `expr_data_log`
     <details>
      <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
@@ -935,7 +935,7 @@ As shortly mentioned before, to meet statistical assumptions the data should be 
      ```
     </details>
 
-* Use the latest code you used to create a histogram, but now using ``unlist(log_expr_data)`` as data argument and modifying the graph title accordingly
+* Use the latest code you used to create a histogram, but now using ``unlist(expr_data_log)`` as data argument and modifying the graph title accordingly
     <details>
      <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
