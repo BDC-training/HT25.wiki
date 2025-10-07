@@ -16,9 +16,9 @@ We will start by looking at the quality of the sequencing data. [FastQC](http://
 * Load these modules:
 
 ```
-fastqc/0.12.1
-multiqc/1.14
-trimgalore/0.6.10
+FastQC
+MultiQC
+Trimmomatic
 ```
 
 We will be using the queueing system to make the most of the server resources.
@@ -39,8 +39,7 @@ We will be using the queueing system to make the most of the server resources.
 file=$1
 
 # modules
-fastqc/0.12.1
-module load java/jdk17
+FastQC
 
 # run QC on a fastq file
 <write here your command to run fastqc>
@@ -49,18 +48,18 @@ module load java/jdk17
 
 * Modify accordingly
 * Save the changes 
-* Queue the job using ``qsub``
+* Queue the job using ``sbatch``
 
 <details>
   <summary><i>Need some help?</i></summary>
 
 ```
-qsub qc.sh fastq/ERR1523942_12_1.fastq.gz
+sbatch qc.sh fastq/ERR1523942_12_1.fastq.gz
 ```
 
 </details>
 
-* Look at the queue. _Hint: use ``qstat``_
+* Look at the queue. _Hint: use ``squeue``_
 
 >Q. Is your job running? or is it waiting to be processed?
 
@@ -72,7 +71,7 @@ qsub qc.sh fastq/ERR1523942_12_1.fastq.gz
 Remember we can use for-loops:
 
 ```
- for i in /path/to/the/fastq/files/*gz; do qsub qc.sh $i; done
+ for i in /path/to/the/fastq/files/*gz; do sbatch qc.sh $i; done
 ```
 
 </details>
@@ -101,7 +100,7 @@ firefox /name/of/your/multiqc_report.html &
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_3.png" width="50%"></p>
 -->
 
->Q. As you can see, the % of duplicates is quite high. It this normal or could it cause any problems in the downstream analysis?
+>Q. As you can see, the % of duplicates is quite high. Is this normal or could it cause any problems in the downstream analysis?
 
 <!--
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_4.png" width="50%"></p>
@@ -165,43 +164,49 @@ offers both quality and adapter trimming as well as quality control reports.
 file=$1
 
 # modules
-module load trimgalore/0.6.10
-module load fastqc/0.12.1
-module load java/jdk17
+module load Trimmomatic
+module load FastQC
 
 # processing R1 and R2 simultaneously
-<write here your command to run trim_galore>
+<write here your command to run trimmomatic>
 ```
-_Note: Running ``trim-galore`` without flags will give you the usage of the tool._
+_Note: Running ``trimmomatic`` without flags will give you the usage of the tool._
 
-* Use the following flags:
+* Use the following:
+
+<details>
+  <summary><i>Need some help?</i></summary>
+```
+ERR1523942_12_1.fastq.gz ERR1523942_12_2.fastq.gz ERR1523942_12_1.paired.fastq.gz ERR1523942_12_1.unpaired.fastq.gz ERR1523942_12_2.paired.fastq.gz ERR1523942_12_2.unpaired.fastq.gz LEADING:5 TRAILING:5 MINLEN:40
+
+or 
+
+$1_12_1.fastq.gz $1_12_2.fastq.gz $1_12_1.paired.fastq.gz $1_12_1.unpaired.fastq.gz $1_12_2.paired.fastq.gz $1_12_2.unpaired.fastq.gz MINLEN:40
 
 ```
-   --paired 
-   --quality 20 
-   --max_n 0.2 
-   --length 40 
-   --fastqc 
-   -o trim_galore 
-```
+</details>
 
 * Save the changes 
-* Queue the job using ``qsub``
+* Queue the job using ``sbatch``
 
 <details>
   <summary><i>Need some help?</i></summary>
 
 ```
-qsub trim.sh ERR1523942
+sbatch trim.sh ERR1523942
 ```
 
 </details>
 <!--
 --paired --quality 20 --max_n 0.2 --length 40 --fastqc -o trim_galore /home/courses/Transcriptomics/$1"_12_1.fastq.gz" home/courses/Transcriptomics/$1"_12_2.fastq.gz" 
+
+java -jar trimmomatic-0.39.jar PE input_forward.fq.gz input_reverse.fq.gz output_forward_paired.fq.gz output_forward_unpaired.fq.gz output_reverse_paired.fq.gz output_reverse_unpaired.fq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:2:True LEADING:3 TRAILING:3 MINLEN:36
+
 -->
 
 Look at the queue to check that your job is successfully running. If you would process all chromosomes, the job would finish in ~90 mins for each sample.
 
+Run ``fastqc`` on the newly trimmed files.
 
 >Q. What do all the flags mean?
 
@@ -216,7 +221,7 @@ Open the report file from the trimmed data ``multiqc_report_Trimmed_data.html`` 
 
 >Q. How many reads were trimmed? 
 
->Q. If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for TrimGalore_
+>Q. If you didn't use the Universal Illumina adapter, how would you specify your adapter in the command line above? _Hint: Look in the manual page for Trimmomatic_
 
 
 <!--<details>
@@ -228,6 +233,7 @@ Open the report file from the trimmed data ``multiqc_report_Trimmed_data.html`` 
 
 ```{console}
 To trim my adapter I would need to add -a MY_ADAPTER in the cmd line
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:2:True 
 ```
 
 ![](/home/xdavma/Documentation/rnaseq_ans_2.png)
