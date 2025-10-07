@@ -47,7 +47,7 @@ In a normal situation you would use this file to download your data to the serve
 
 * Create a directory named ``Fastq`` and enter the directory.
 
-* Create a symbolic link to the files that are at ``/home/courses/Transcriptomics/``. 
+* Create a symbolic link to the files that are at ``/cephyr/users/davilam/Vera/Transcriptomics``. 
 
 ```
 ln -s /cephyr/users/davilam/Vera/Transcriptomics/ERR1523942_1_12.fastq.gz ERR1523942_1_12.fastq.gz
