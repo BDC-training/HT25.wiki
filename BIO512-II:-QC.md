@@ -176,6 +176,7 @@ _Note: Running ``trimmomatic`` without flags will give you the usage of the tool
 
 <details>
   <summary><i>Need some help?</i></summary>
+
 ```
 ERR1523942_12_1.fastq.gz ERR1523942_12_2.fastq.gz ERR1523942_12_1.paired.fastq.gz ERR1523942_12_1.unpaired.fastq.gz ERR1523942_12_2.paired.fastq.gz ERR1523942_12_2.unpaired.fastq.gz LEADING:5 TRAILING:5 MINLEN:40
 
