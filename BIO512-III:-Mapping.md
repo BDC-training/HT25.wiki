@@ -91,6 +91,9 @@ We can use also a loop:
    for i in */*bam; do samtools index $i; done
 ```
 
+</details>
+
+
 * Create a file named ``geneBody.sh``
 * Add this text and modify accordingly
 
