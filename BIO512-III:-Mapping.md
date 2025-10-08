@@ -14,7 +14,7 @@ Now that we have a good quality dataset, we need to align the reads to the refer
 read aligners that can handle the non-contiguous transcript structure of RNAseq experiments. Here we will be 
 using [STAR](https://github.com/alexdobin/STAR). The basic workflow includes 2 steps: 1) Generating the genome indexes (which is done only once) and 2) Mapping the reads to the genome.
 
-The index of the genome was already created using the following code - DO NOT RUN!
+The index of the genome was already created using the following code - **DO NOT RUN!**
 
 ```sh
 # generating genome indexes with basic options
