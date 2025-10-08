@@ -39,7 +39,6 @@ STAR --runMode genomeGenerate                                   \ # to run the g
 #SBATCH --output=/cephyr/users/[your username]/Vera/logs/star_%j.out  # Standard output
 #SBATCH --error=/cephyr/users/[your username]/Vera/logs/star_%j.err   # Standard error
 
-
 # input
 file=$1
 Genes=/cephyr/users/davilam/Vera/db/genes_chr12.gtf
@@ -80,6 +79,18 @@ STAR --genomeDir $dirIndex                                   \ # dir where the i
 
 Now let's look at the coverage over the gene body, this will tell us if our RNA has been degraded or not. Degradation of the mRNA occurs when the sample has been stored for long time, for example. If our samples have a high level of degradation, the results are not reliable.
 
+* Use ``samtools`` to create the indexes of the alignment files (Don't forget to load the corresponding module)
+
+<details>
+  <summary><i>Need some help?</i></summary>
+
+Use ``samtools index BAM``
+ 
+We can use also a loop:
+```
+   for i in */*bam; do samtools index $i; done
+```
+
 * Create a file named ``geneBody.sh``
 * Add this text and modify accordingly
 
@@ -99,8 +110,8 @@ file=$1
 refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12_1000.bed
 
 # modules
-module load rseqc/5.0.1
-module load R/4.3.1
+module load RSeQC
+module load R
 
 # calculating the coverage over the gene body
 geneBody_coverage.py 
@@ -114,17 +125,6 @@ geneBody_coverage.py
 As it will take around 30 mins to get the results, let's generate other statistics that will help us to assess the data further. For this, we can use ``samtools``, a suite of programs 
 for interacting with high-throughput sequencing data, to generate overall statistics and then use [RSeQC](http://rseqc.sourceforge.net/), a program consisting of multiple python scripts, to evaluate in more detail some aspects of the data. Then we can then gather the info with ``MultiQC``:
 
-* Use ``samtools`` to create the indexes of the alignment files
-
-<details>
-  <summary><i>Need some help?</i></summary>
-
-Use ``samtools index BAM``
- 
-We can use also a loop:
-```
-   for i in */*bam; do samtools index $i; done
-```
 
 </details>
 
@@ -132,13 +132,15 @@ We can use also a loop:
 * Add the following text:
 
 ```sh
-#!/bin/bash -l
+#!/bin/bash
 
-#$ -N stats_<your_name>
-#$ -j y
-#$ -cwd
-#$ -pe mpi 1 
-#$ -q all.q
+#SBATCH -A C3SE408-25-2
+#SBATCH -J stats
+#SBATCH -p vera
+#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -t 01:00:00
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/stats_%j.out  # Standard output
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/stats_%j.err   # Standard error
 
 # input
 file=$1
@@ -146,8 +148,8 @@ refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12.bed
 
 # modules
 module load SAMtools
-module load rseqc/5.0.1
-multiqc/1.14
+module load RSeQC
+module load MultiQC
 
 # calculating simple statistics
 samtools flagstat BAM_FILE > BAM_FILE.flagstat
