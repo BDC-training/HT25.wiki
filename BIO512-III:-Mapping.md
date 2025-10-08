@@ -18,10 +18,10 @@ The index of the genome was already created using the following code - DO NOT RU
 
 ```sh
 # generating genome indexes with basic options
-STAR --runMode genomeGenerate                              \ # to run the genome indices generation job
-    --genomeDir /home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/STARIndex/2.7.10/                  \ # directory where the genome is stored
-    --genomeFastaFiles /home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/WholeGenomeFasta/chr12.fa   \ # genome reference sequence
-    --sjdbGTFfile /home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/WholeGenomeFasta/genes_chr12.gtf \ # transcript annotation in GTF format
+STAR --runMode genomeGenerate                                   \ # to run the genome indices generation job
+    --genomeDir /cephyr/users/davilam/Vera/db/                  \ # directory where the genome is stored
+    --genomeFastaFiles /cephyr/users/davilam/Vera/db/chr12.fa   \ # genome reference sequence
+    --sjdbGTFfile /cephyr/users/davilam/Vera/db/genes_chr12.gtf \ # transcript annotation in GTF format
 ```
 
 * Create a directory named ``mapping``
@@ -29,22 +29,25 @@ STAR --runMode genomeGenerate                              \ # to run the genome
 * Copy this text:
 
 ```
-#!/bin/bash -l
+#!/bin/bash
 
-#$ -N aln_<your_name>
-#$ -j y
-#$ -cwd
-#$ -pe mpi 8 
-#$ -q all.q
+#SBATCH -A C3SE408-25-2
+#SBATCH -J star
+#SBATCH -p vera
+#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -t 01:00:00
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/star_%j.out  # Standard output
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/star_%j.err   # Standard error
+
 
 # input
 file=$1
-dirGenes=/home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/WholeGenomeFasta/genes_chr12.gtf
-dirIndex=/home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/STARIndex/2.7.10/
-dirTrim=trim_galore/
+Genes=/cephyr/users/davilam/Vera/db/genes_chr12.gtf
+dirIndex=/cephyr/users/davilam/Vera/db/
+dirTrim=../trimmomatic/
 
 # modules
-module load star/2.7.10
+module load STAR
 
 # mapping trimmed reads with default parameters for one sample
 <write here your command to run STAR>
@@ -54,11 +57,11 @@ module load star/2.7.10
 
 ```
    --genomeDir $dirIndex                                   \ # dir where the indexes are stored
-   --readFilesIn  $dirTrim/$file"_1_val_1.fq.gz" $dirTrim/$file"_2_val_2.fq.gz"   \ # input fastq files
+   --readFilesIn  $dirTrim/$file"_12_1.fastq.gz" $dirTrim/$file"_12_2.fastq.gz"   \ # input fastq files
    --readFilesCommand gunzip -c                            \ # to uncompress the fastq files
    --outFileNamePrefix $file/$file                         \ # output directory
-   --sjdbGTFfile $dirGenes/genes.gtf                       \ # transcript annotation in GTF format
-   --runThreadN 8                                          \ # number of threads to be used
+   --sjdbGTFfile $Genes                                    \ # transcript annotation in GTF format
+   --runThreadN 12                                         \ # number of threads to be used
    --outSAMtype BAM SortedByCoordinate                       # output alignment format
 ```
 * Map all the samples. The mapping will be extremely fast (~2 mins per sample)
@@ -66,10 +69,10 @@ module load star/2.7.10
 <!--
 ```
 STAR --genomeDir $dirIndex                                   \ # dir where the indexes are stored
-     --readFilesIn  $dirTrim/$file"_1_val_1.fq.gz" $dirTrim/$file"_2_val_2.fq.gz"   \ # input fastq files
+     --readFilesIn  $dirTrim/$file"_12_1.paired.fastq.gz" $dirTrim/$file"_12_2.paired.fastq.gz"   \ # input fastq files
      --readFilesCommand gunzip -c                            \ # to uncompress the fastq files
      --outFileNamePrefix $file/$file                         \ # output directory
-     --sjdbGTFfile $dirGenes/genes.gtf                       \ # transcript annotation in GTF format
+     --sjdbGTFfile $Genes                       \ # transcript annotation in GTF format
      --runThreadN 8                                          \ # number of threads to be used
      --outSAMtype BAM SortedByCoordinate                       # output alignment format
 ```
@@ -81,17 +84,19 @@ Now let's look at the coverage over the gene body, this will tell us if our RNA 
 * Add this text and modify accordingly
 
 ```
-#!/bin/bash -l
+#!/bin/bash
 
-#$ -N geneBody_<your_name>
-#$ -j y
-#$ -cwd
-#$ -pe mpi 1 
-#$ -q all.q
+#SBATCH -A C3SE408-25-2
+#SBATCH -J geneBody
+#SBATCH -p vera
+#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -t 01:00:00
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/geneBody_%j.out  # Standard output
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/geneBody_%j.err   # Standard error
 
 # input
 file=$1
-refGene=/home/db/Homo_sapiens/Ensembl/GRCh37/Annotation/GRCh37_Ensembl_gene_12_1000.bed
+refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12_1000.bed
 
 # modules
 module load rseqc/5.0.1
@@ -137,10 +142,10 @@ We can use also a loop:
 
 # input
 file=$1
-refGene=/home/db/Homo_sapiens/Ensembl/GRCh37/Annotation/GRCh37_Ensembl_gene_12.bed
+refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12.bed
 
 # modules
-module load samtools/1.17
+module load SAMtools
 module load rseqc/5.0.1
 multiqc/1.14
 
