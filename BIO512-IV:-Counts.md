@@ -13,7 +13,7 @@ _Course: HT25 Bioinformatic for RNA and protein analysis (BIO512)_
 * Open IGV
 
 ```
-module load igv/2.16.1
+module load IGV
 igv.sh &
 ```
 
@@ -68,27 +68,31 @@ It depends on what we want to quantify
 * Add the following  and modify accordingly
 
 ```sh
-#!/bin/bash -l
+#!/bin/bash
 
-#$ -N count_<your_name>
-#$ -j y
-#$ -cwd
-#$ -pe mpi 1 
-#$ -q all.q
+#SBATCH -A C3SE408-25-2
+#SBATCH -J counts
+#SBATCH -p vera
+#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -t 01:00:00
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/counts_%j.out  # Standard output
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/counts_%j.err   # Standard error
+
 
 # input
-gtf=/home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/WholeGenomeFasta/genes_chr12.gtf
+gtf=/cephyr/users/davilam/Vera/db/genes_chr12.gtf
 
+fcDir=/cephyr/users/davilam/Vera/programs/subread-2.1.1-Linux-x86_64/bin
 # modules
-module load subread/2.0.6
+
 
 # mapping trimmed reads with default parameters for one sample
-featureCounts -p                               \ # indicative that we are using paired-end data
+$fcDir/featureCounts -p                        \ # indicative that we are using paired-end data
     --countReadPairs                           \ # Count fragments instead of reads
     -s 2                                       \ # library strandness: reverse
     -t exon                                    \ # feature to count
     -a $gtf                                    \ # transcript annotation 
-    -o Leishmania.counts                               \ # output file name
+    -o Leishmania.counts                       \ # output file name
      BAM-FILE_1 BAM-FILE-2 BAM-FILE-3 ...      \ # alignment files 
 ```
 
@@ -105,10 +109,29 @@ the purple should indicate reverse, but in this case is reversed.
 
 Have a look at the ``Leishmania.counts`` file, you can directly open it in excel. The output format of ``featurecounts`` is a tab separated file, first two rows are the command and the header. First column is geneid, columns 2-6 contain additional information. The count information is starting from column 7. 
 
+* Modify the table so you only have the geneID and the counts of the different samples. It should look like:
+
+```
+Geneid  ERR1523942   ERR1523946   ERR1523943   ERR1523947   ERR1523944   ERR1523948  ERR1523945   ERR1523949
+ENSG00000249054 0       0       0       0       0       0       1       0
+ENSG00000238823 0       0       1       0       0       2       1       0
+ENSG00000226210 2192    1777    1686    2382    1545    1795    2838    1684
+ENSG00000256263 3       35      13      20      61      6       171     4
+ENSG00000268640 0       0       0       0       0       0       0       0
+ENSG00000206114 0       0       1       0       0       0       0       0
+ENSG00000120645 33      69      16      12      15      49      78      11
+ENSG00000256948 4       12      41      52      1       41      1       107
+ENSG00000249695 0       0       0       0       0       0       0       0
+ENSG00000256694 0       0       0       0       0       2       0       0
+ENSG00000256540 0       0       0       0       0       2       0       0
+ENSG00000111181 60      174     348     503     162     313     135     260
+
+```
+
 >Q. Can you identify any DE gene? 
 
 
-When reading in the count matrix into R, we will have in mind that we want to skip the first row containing the command, and we only keep the first column and the count columns. 
+The table you creatd will be the input for the differential expression analysis. 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
