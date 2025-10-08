@@ -83,7 +83,7 @@ For each sample identify if it is a ``Normal`` or ``Infected`` sample, and the n
 	
 ## The database
 
-Our samples are from human origin, therefore we will be mapping our ``fastq`` files towards the human genome. Once again, to avoid several copies of the human genome, the database is already prepared and it is found at ``/home/db/Homo_sapiens/Ensembl/GRCh37/Sequence/STARIndex/2.7.10/``.
+Our samples are from human origin, therefore we will be mapping our ``fastq`` files towards the human genome. Once again, to avoid several copies of the human genome, the database is already prepared and it is found at ``/cephyr/users/davilam/Vera/db``.
 
 To practice how you would prepare a database to be used by mapping algorithms, we will use the _Leishmania infantum_ genome.
 
