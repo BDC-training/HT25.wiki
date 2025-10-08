@@ -13,33 +13,29 @@ _Course: HT25 Bioinformatic for RNA and protein analysis (BIO512)_
 
 We will start by looking at the quality of the sequencing data. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a program that generates general statistics of sequencing data. Since we have a lot of samples, it is convenient to merge all the reports and stats files. We can achieve this by using [MultiQC](http://multiqc.info/).
 
-* Load these modules:
-
-```
-FastQC
-MultiQC
-Trimmomatic
-```
 
 We will be using the queueing system to make the most of the server resources.
+
+* Create a directory named ``logs``. Here we will write all the logs from the runs.
 
 * Create a file named ``qc.sh``
 * Copy this text:
 
 ```
-#!/bin/bash -l
-
-#$ -N QC_<your_name>
-#$ -j y
-#$ -cwd
-#$ -pe mpi 1 
-#$ -q all.q
+#!/bin/bash
+#SBATCH -A C3SE408-25-2
+#SBATCH -J fastqc
+#SBATCH -p vera
+#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -t 01:00:00
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/fastqc_%j.out  # Standard output
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/fastqc_%j.err   # Standard error
 
 # input
 file=$1
 
 # modules
-FastQC
+module load FastQC
 
 # run QC on a fastq file
 <write here your command to run fastqc>
@@ -50,7 +46,7 @@ FastQC
 * Save the changes 
 * Queue the job using ``sbatch``
 
-<details>
+<!--<details>
   <summary><i>Need some help?</i></summary>
 
 ```
@@ -58,8 +54,11 @@ sbatch qc.sh fastq/ERR1523942_12_1.fastq.gz
 ```
 
 </details>
+-->
 
-* Look at the queue. _Hint: use ``squeue``_
+
+
+* Look at the queue. _Hint: use ``squeue -u [username]``_
 
 >Q. Is your job running? or is it waiting to be processed?
 
@@ -152,13 +151,15 @@ offers both quality and adapter trimming as well as quality control reports.
 * Copy the following text:
 
 ```
-#!/bin/bash -l
+#!/bin/bash
+#SBATCH -A C3SE408-25-2
+#SBATCH -J trimmomatic
+#SBATCH -p vera
+#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -t 01:00:00
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/trimmomatic_%j.out  # Standard output
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/trimmomatic_%j.err   # Standard error
 
-#$ -N TrimGalore_<your_name>
-#$ -j y
-#$ -cwd
-#$ -pe mpi 1 
-#$ -q all.q
 
 # input
 file=$1
@@ -169,12 +170,19 @@ module load FastQC
 
 # processing R1 and R2 simultaneously
 <write here your command to run trimmomatic>
+<write here your command to run FastQC>
 ```
 _Note: Running ``trimmomatic`` without flags will give you the usage of the tool._
 
-* Use the following:
+* Use the following flats:
 
-<details>
+```
+LEADING:5 
+TRAILING:5 
+MINLEN:40
+```
+
+<!--<details>
   <summary><i>Need some help?</i></summary>
 
 ```
@@ -186,18 +194,23 @@ $1_12_1.fastq.gz $1_12_2.fastq.gz $1_12_1.paired.fastq.gz $1_12_1.unpaired.fastq
 
 ```
 </details>
+-->
+
 
 * Save the changes 
 * Queue the job using ``sbatch``
 
-<details>
+<!--<details>
   <summary><i>Need some help?</i></summary>
 
 ```
 sbatch trim.sh ERR1523942
 ```
-
 </details>
+-->
+
+
+
 <!--
 --paired --quality 20 --max_n 0.2 --length 40 --fastqc -o trim_galore /home/courses/Transcriptomics/$1"_12_1.fastq.gz" home/courses/Transcriptomics/$1"_12_2.fastq.gz" 
 
