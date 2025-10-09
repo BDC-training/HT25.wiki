@@ -64,7 +64,7 @@ It depends on what we want to quantify
 
 [featureCounts](https://subread.sourceforge.net/) is another program for counting reads to genomic features such as genes, exons, promoters and genomic bins. It is quicker than other tools and it can generate a matrix on the go, which would be the input to the ``differential expression`` analysis: 
 
-* Create a file named ``counts.sh``
+* Create a file named ``counts.sh`` under the ``ex1`` directory
 * Add the following  and modify accordingly
 
 ```sh
@@ -75,8 +75,8 @@ It depends on what we want to quantify
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/logs/counts_%j.out  # Standard output
-#SBATCH --error=/cephyr/users/[your username]/Vera/logs/counts_%j.err   # Standard error
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/counts_%j.out
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/counts_%j.err  
 
 
 # input
