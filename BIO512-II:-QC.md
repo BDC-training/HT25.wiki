@@ -28,8 +28,8 @@ We will be using the queueing system to make the most of the server resources.
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/logs/fastqc_%j.out  # Standard output
-#SBATCH --error=/cephyr/users/[your username]/Vera/logs/fastqc_%j.err   # Standard error
+#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/fastqc_%j.out 
+#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/fastqc_%j.err  
 
 # input
 file=$1
@@ -75,14 +75,25 @@ Remember we can use for-loops:
 
 </details>
 
-* Run ``multiqc`` to create the summary of all fastqc reports. Use the following flags:
+* Run ``multiqc`` to create the summary of all fastqc reports (don't forget to load the corresponding module). Use the following flags:
 
 ```
    --filename multiqc_report_Raw_data 
    --title Raw_data 
 ```
+<details>
+  <summary><i>Need some help?</i></summary>
+Don't forget the ampersand "&"
 
-* Open the geretated htlm report and answer the following questions. _Hint: you can use ``firefox`` in the server or you can download the report to your computer (this is a quicker to navigate the report)_
+``` 
+cd fastq
+multiqc . --filename multiqc_report_Raw_data --title Raw_data 
+```
+</details>
+
+
+
+* Open the generated htlm report and answer the following questions. _Hint: you can use ``firefox`` in the server or you can download the report to your computer (this is a quicker to navigate the report)_
 
 <details>
   <summary><i>Need some help?</i></summary>
@@ -144,9 +155,10 @@ Expected graphs, a little per base N content, expected duplication level. Ok!
 ## QC Filtering (Trim Galore!)
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
-possible adapters left, etc. [Trim Galore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
-offers both quality and adapter trimming as well as quality control reports. 
+possible adapters left, etc. [Trimmomatic ](http://www.usadellab.org/cms/?page=trimmomatic)
+is a flexible read trimming tool for Illumina NGS data.
 
+* Go to your ``ex1`` folder and create a folder named ``trimmed``
 * Create a file named ``trim.sh``
 * Copy the following text:
 
@@ -157,8 +169,8 @@ offers both quality and adapter trimming as well as quality control reports.
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/logs/trimmomatic_%j.out  # Standard output
-#SBATCH --error=/cephyr/users/[your username]/Vera/logs/trimmomatic_%j.err   # Standard error
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/trimmomatic_%j.out 
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/trimmomatic_%j.err  
 
 
 # input
@@ -186,11 +198,11 @@ MINLEN:40
   <summary><i>Need some help?</i></summary>
 
 ```
-ERR1523942_12_1.fastq.gz ERR1523942_12_2.fastq.gz ERR1523942_12_1.paired.fastq.gz ERR1523942_12_1.unpaired.fastq.gz ERR1523942_12_2.paired.fastq.gz ERR1523942_12_2.unpaired.fastq.gz LEADING:5 TRAILING:5 MINLEN:40
+PE ERR1523942_12_1.fastq.gz ERR1523942_12_2.fastq.gz ERR1523942_12_1.paired.fastq.gz ERR1523942_12_1.unpaired.fastq.gz ERR1523942_12_2.paired.fastq.gz ERR1523942_12_2.unpaired.fastq.gz LEADING:5 TRAILING:5 MINLEN:40
 
 or 
 
-$1_12_1.fastq.gz $1_12_2.fastq.gz $1_12_1.paired.fastq.gz $1_12_1.unpaired.fastq.gz $1_12_2.paired.fastq.gz $1_12_2.unpaired.fastq.gz MINLEN:40
+PE $1_12_1.fastq.gz $1_12_2.fastq.gz $1_12_1.paired.fastq.gz $1_12_1.unpaired.fastq.gz $1_12_2.paired.fastq.gz $1_12_2.unpaired.fastq.gz MINLEN:40
 
 ```
 </details>
