@@ -16,7 +16,7 @@ using [STAR](https://github.com/alexdobin/STAR). The basic workflow includes 2 s
 
 The index of the genome was already created using the following code - **DO NOT RUN!**
 
-```sh
+```bash
 # generating genome indexes with basic options
 STAR --runMode genomeGenerate                                   \ # to run the genome indices generation job
     --genomeDir /cephyr/users/davilam/Vera/db/                  \ # directory where the genome is stored
@@ -24,26 +24,26 @@ STAR --runMode genomeGenerate                                   \ # to run the g
     --sjdbGTFfile /cephyr/users/davilam/Vera/db/genes_chr12.gtf \ # transcript annotation in GTF format
 ```
 
-* Create a directory named ``mapping``
+* Create a directory named ``mapping`` under your ``ex1`` directory
 * Create a file named ``mapping.sh``
 * Copy this text:
 
-```
+```bash
 #!/bin/bash
 
 #SBATCH -A C3SE408-25-2
 #SBATCH -J star
 #SBATCH -p vera
-#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -N 1 --cpus-per-task=12 
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/logs/star_%j.out  # Standard output
-#SBATCH --error=/cephyr/users/[your username]/Vera/logs/star_%j.err   # Standard error
+#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/star_%j.out  
+#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/star_%j.err   
 
 # input
 file=$1
 Genes=/cephyr/users/davilam/Vera/db/genes_chr12.gtf
 dirIndex=/cephyr/users/davilam/Vera/db/
-dirTrim=../trimmomatic/
+dirTrim=../trimmed
 
 # modules
 module load STAR
@@ -54,9 +54,9 @@ module load STAR
 
 * Use the following flags:
 
-```
+```sh
    --genomeDir $dirIndex                                   \ # dir where the indexes are stored
-   --readFilesIn  $dirTrim/$file"_12_1.fastq.gz" $dirTrim/$file"_12_2.fastq.gz"   \ # input fastq files
+   --readFilesIn $dirTrim/$file"_12_1.fastq.gz" $dirTrim/$file"_12_2.fastq.gz"   \ # input fastq files
    --readFilesCommand gunzip -c                            \ # to uncompress the fastq files
    --outFileNamePrefix $file/$file                         \ # output directory
    --sjdbGTFfile $Genes                                    \ # transcript annotation in GTF format
@@ -97,19 +97,18 @@ We can use also a loop:
 * Create a file named ``geneBody.sh``
 * Add this text and modify accordingly
 
-```
+```sh
 #!/bin/bash
 
 #SBATCH -A C3SE408-25-2
 #SBATCH -J geneBody
 #SBATCH -p vera
-#SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
+#SBATCH -N 1 --cpus-per-task=12
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/logs/geneBody_%j.out  # Standard output
-#SBATCH --error=/cephyr/users/[your username]/Vera/logs/geneBody_%j.err   # Standard error
+#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/geneBody_%j.out  
+#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/geneBody_%j.err  
 
 # input
-file=$1
 refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12_1000.bed
 
 # modules
@@ -131,7 +130,7 @@ for interacting with high-throughput sequencing data, to generate overall statis
 
 </details>
 
-* Create a file named ``stats.sh``
+* Create a file named ``stats.sh``. Makek sure to write the results under ``mapping`` so we can gather everythin with ``MulitQC``.
 * Add the following text:
 
 ```sh
@@ -142,11 +141,11 @@ for interacting with high-throughput sequencing data, to generate overall statis
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/logs/stats_%j.out  # Standard output
-#SBATCH --error=/cephyr/users/[your username]/Vera/logs/stats_%j.err   # Standard error
+#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/stats_%j.out 
+#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/stats_%j.err  
 
 # input
-file=$1
+BAM_FILE=$1
 refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12.bed
 
 # modules
@@ -155,31 +154,31 @@ module load RSeQC
 module load MultiQC
 
 # calculating simple statistics
-samtools flagstat BAM_FILE > BAM_FILE.flagstat
-samtools idxstats BAM_FILE > BAM-FILE.idxstats
+samtools flagstat $BAM_FILE > $BAM_FILE.flagstat
+samtools idxstats $BAM_FILE > $BAM-FILE.idxstats
 
 # calculating how mapped reads were distributed over genome feature
-read_distribution.py --input-file BAM-FILE             \ # alignment file
-  --refgene $refGene                                   \ # Reference gene model in bed format
-  > BAM-FILE.distribution                                # output file name
+read_distribution.py --input-file $BAM-FILE             \ # alignment file
+  --refgene $refGene                                    \ # Reference gene model in bed format
+  > $BAM-FILE.distribution                                # output file name
 
 # inferring which protocol was used: unstranded, stranded or reverse stranded
-infer_experiment.py --input-file BAM-FILE              \ # alignment file
-    --refgene $refGene                                 \ # Reference gene model in bed format
-    > BAM-FILE.infer_experiment                          # output file name
+infer_experiment.py --input-file $BAM-FILE              \ # alignment file
+    --refgene $refGene                                  \ # Reference gene model in bed format
+    > $BAM-FILE.infer_experiment                          # output file name
 ```
 
 * Queue the scripts for each sample
 
 
-Once you get the results, run ``multiqc`` using these flags:
+Once you get the results (all of them), run ``multiqc`` using these flags:
 
 ```
    --filename multiqc_report_Aligned_data 
    --title Aligned_data
 ```
 
-* Open ``multiqc_report_Aligned_data.html``  in your web browser
+* Open ``multiqc_report_Aligned_data.html`` in your web browser
 
 >Q. Is the percentage of mapped reads enough to continue the downstream analysis? 
 
@@ -187,7 +186,7 @@ Once you get the results, run ``multiqc`` using these flags:
 
 >Q. Is it a stranded library? 
 
-* Open ``rnaseq.geneBodyCoverage.curves.png`` in your web browser
+<!--* Open ``rnaseq.geneBodyCoverage.curves.png`` in your web browser-->
 
 >Q. Do you think we have a problem with fragmentation? 
 
