@@ -43,9 +43,7 @@ To download the sequences click on ``Study (1)`` and then ``ERP016409``. At the 
 
 >Q. Why are there twice as many files as samples?
 
-In a normal situation you would use this file to download your data to the server. However, in our case the data has already been downloaded and filtered to only contain reads mapping towards chr12.
-
-* Create a directory named ``ex1``, here we will do our analyses, enter the directory.
+In a normal situation you would use this file to download your data to the server. However, in our case the data has already been downloaded and trimmed to only contain reads mapping towards chr12.
 
 * Create a directory named ``fastq`` and enter the directory.
 
@@ -89,9 +87,9 @@ Our samples are from human origin, therefore we will be mapping our ``fastq`` fi
 
 To practice how you would prepare a database to be used by mapping algorithms, we will use the _Leishmania infantum_ genome.
 
-* Create a directory named ``db`` under the ``ex1`` folder and enter the directory.
+* Create a directory named ``db`` and enter the directory.
 
->Q. Besides Ensembl, from where could you download the _Leishmania infantum_ genome?
+>Q. Besides Ensemble, from where could you download the _Leishmania infantum_ genome?
 
 * Go to [EnsemblProtists](https://protists.ensembl.org/index.html), a browser for protist genomes like _Leishmania_.
 
@@ -99,12 +97,12 @@ To practice how you would prepare a database to be used by mapping algorithms, w
 
 In the table locate _Leishmania infantum_ and click on ``FASTA`` under ``DNA(FASTA)``, as we want the entire genome. You will be redirected to the ftp site of Ensembl. 
 
-* Copy the link to the [Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz](https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-60/protists/fasta/protists_euglenozoa1_collection/leishmania_infantum_gca_900500625/dna/Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz) and use ``wget`` to download the genome.
+* Copy the link to the [Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz](https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-60/protists/fasta/protists_euglenozoa1_collection/leishmania_infantum_gca_900500625/dna/Leishmania_infantum_gca_900500625.LINF.dna.toplevel.fa.gz) and use ``wget`` to download the genome to a directory named 'db'.
 
-* Unzip the file and load the module star [STAR](https://github.com/alexdobin/STAR), an aligner designed to specifically address many of the challenges of RNA-seq data mapping using a strategy to account for spliced alignments.
+* Unzip the file and load this module:
 
 ```
-module load STAR
+STAR/2.7.11b-GCC-13.3.0
 ```
 
 * Run ``STAR`` to create the index of the genome. Use the following flags:
