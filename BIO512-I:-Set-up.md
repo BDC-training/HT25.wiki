@@ -43,14 +43,14 @@ To download the sequences click on ``Study (1)`` and then ``ERP016409``. At the 
 
 >Q. Why are there twice as many files as samples?
 
-In a normal situation you would use this file to download your data to the server. However, in our case the data has already been downloaded to avoid several copies of the same files, which may fill up the storage.
+In a normal situation you would use this file to download your data to the server. However, in our case the data has already been downloaded and trimmed to only contain reads mapping towards chr12.
 
-* Create a directory named ``Fastq`` and enter the directory.
+* Create a directory named ``fastq`` and enter the directory.
 
-* Create a symbolic link to the files that are at ``/cephyr/users/davilam/Vera/Transcriptomics``. 
+* Copy the files that are at ``/cephyr/users/davilam/Vera/ex1/fastq``. 
 
 ```
-ln -s /cephyr/users/davilam/Vera/Transcriptomics/ERR1523942_1_12.fastq.gz ERR1523942_1_12.fastq.gz
+cp /cephyr/users/davilam/Vera/ex1/*.fastq.gz .
 ```
 
 
