@@ -131,7 +131,7 @@ ENSG00000111181 60      174     348     503     162     313     135     260
 >Q. Can you identify any DE gene? 
 
 
-The table you creatd will be the input for the differential expression analysis. 
+The table you created will be the input for the differential expression analysis. Remember that this table is just for chr12, the real table would contain all genes in the human genome.
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
