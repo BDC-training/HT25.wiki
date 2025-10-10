@@ -447,7 +447,7 @@ data\!
     cm <- makeContrasts(CDvsUCforInfl    = CD.infl-UC.infl, 
                         CDvsUCforNonInfl = CD.nInfl-UC.nInfl,
                         InflvsNonInflforCD = CD.infl-CD.nInfl, 
-                        InflvsNonInflforUC = CD.infl-CD.nInfl, levels=design)
+                        InflvsNonInflforUC = UC.infl-UC.nInfl, levels=design)
     ```
     </details>
 
