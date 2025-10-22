@@ -153,7 +153,7 @@ Once you are done have look at the output files.
 Once we know how the quality of our samples is, we have an idea of what kind of filtering or trimming we need to do.
 For this exercise, we will be using data from the ``AS_2`` sample (exome data). To make things faster we will focus only on chr21.
 
-* Copy ``chr21_dna_R1.fastq.gz`` and ``chr21_dna_R2.fastq`` from ``/home/courses/NGS/QC/Fastq`` to your ``Fastq`` directory
+* Copy ``chr21_dna_R1.fastq.gz`` and ``chr21_dna_R2.fastq`` from ``/home/courses/NGS/Mappers`` to your ``Fastq`` directory
 
 There are several protocols to follow in order to leave only good quality reads. And it is recommended to perform this step even when the data looks fine. Again, there are different tools to do this, some are specific for certain types of data and some others are quite general. 
 
