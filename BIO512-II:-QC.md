@@ -104,7 +104,7 @@ firefox /name/of/your/multiqc_report.html &
 ```
 </details>
 
->Q. How many reads do we have per sample? Do you think it is enough to do a differenciale expression (DE) analysis?
+>Q. How many reads do we have per sample? Do you think it is enough to do a differencial expression (DE) analysis?
 
 <!--
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_3.png" width="50%"></p>
@@ -130,7 +130,7 @@ firefox /name/of/your/multiqc_report.html &
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_7.png" width="50%"></p>
 -->
 
->Q. In the Sequence Lentgh Distribution is shown that there are different lengths of sequences. What could be an explanation of this, since in the paper it is stated that _"Libraries were ... sequenced using the HiSeq SBS V4 kit (2 × 125 base pair paired-end reads) 125 base pair paired-end reads)"_?
+>Q. In the Sequence Length Distribution it is shown that there are different lengths of sequences. What could be an explanation for this?
 
 <!--
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_9.png" width="50%"></p>
