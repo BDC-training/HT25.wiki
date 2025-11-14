@@ -23,7 +23,7 @@ Once you have read the article,
 ArrayExpress database (available at: http://www.ebi.ac.uk/arrayexpress; accession number E-MTAB-4902).
 --> 
 
-* Go to the <ENA>(https://www.ebi.ac.uk/ena/browser/home) database.
+* Go to the [ENA](https://www.ebi.ac.uk/ena/browser/home) database.
 
 * Search for the data using the accession. You should see this screen:
 
