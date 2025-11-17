@@ -37,6 +37,7 @@ We will be using the queueing system to make the most of the server resources.
 file=$1
 
 # modules
+module load Perl-bundle-CPAN
 module load FastQC
 
 # run QC on a fastq file
