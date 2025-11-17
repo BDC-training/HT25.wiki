@@ -30,8 +30,8 @@ We will be using the queueing system to make the most of the server resources.
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/fastqc_%j.out 
-#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/fastqc_%j.err  
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/fastqc_%j.out 
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/fastqc_%j.err  
 
 # input
 file=$1
@@ -160,7 +160,7 @@ There are a lot of tools that can help us to trim our data based on quality, eit
 possible adapters left, etc. [Trimmomatic ](http://www.usadellab.org/cms/?page=trimmomatic)
 is a flexible read trimming tool for Illumina NGS data.
 
-* Go to your ``ex1`` folder and create a folder named ``trimmed``
+* Create a folder named ``trimmed``
 * Create a file named ``trim.sh``
 * Copy the following text:
 
