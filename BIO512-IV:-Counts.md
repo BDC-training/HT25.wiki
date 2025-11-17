@@ -10,6 +10,8 @@ _Course: HT25 Bioinformatic for RNA and protein analysis (BIO512)_
 ***
 ## Alignment visualization (IGV)
 
+* Log in to the server
+
 * Open IGV
 
 ```
