@@ -16,6 +16,8 @@ We will start by looking at the quality of the sequencing data. [FastQC](http://
 
 We will be using the queueing system to make the most of the server resources.
 
+* Log in to the server
+
 * Create a directory named ``logs``. Here we will write all the logs from the runs.
 
 * Create a file named ``qc.sh``
