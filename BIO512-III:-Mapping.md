@@ -107,8 +107,8 @@ We can use also a loop:
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/geneBody_%j.out  
-#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/geneBody_%j.err  
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/geneBody_%j.out  
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/geneBody_%j.err  
 
 # input
 refGene=/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/GRCh37_Ensembl_gene_12_1000.bed
@@ -143,8 +143,8 @@ for interacting with high-throughput sequencing data, to generate overall statis
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12 # Request 1 node with 12 CPUs
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/stats_%j.out 
-#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/stats_%j.err  
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/stats_%j.out 
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/stats_%j.err  
 
 # input
 BAM_FILE=$1
