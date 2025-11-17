@@ -45,6 +45,12 @@ To download the sequences click on ``Study (1)`` and then ``ERP016409``. At the 
 
 In a normal situation you would use this file to download your data to the server. However, in our case the data has already been downloaded and trimmed to only contain reads mapping towards chr12.
 
+* Connect to the server
+
+```
+ssh  [your_username]@vera2.c3se.chalmers.se
+```
+
 * Create a directory named ``fastq`` and enter the directory.
 
 * Copy the files that are at ``/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/Marcela/fastq/
