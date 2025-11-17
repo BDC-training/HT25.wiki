@@ -181,6 +181,7 @@ file=$1
 
 # modules
 module load Trimmomatic
+module load Perl-bundle-CPAN
 module load FastQC
 
 # processing R1 and R2 simultaneously
