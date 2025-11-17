@@ -47,10 +47,11 @@ In a normal situation you would use this file to download your data to the serve
 
 * Create a directory named ``fastq`` and enter the directory.
 
-* Copy the files that are at ``/cephyr/users/davilam/Vera/ex1/fastq``. 
+* Copy the files that are at ``/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/Marcela/fastq/
+``. 
 
 ```
-cp /cephyr/users/davilam/Vera/ex1/fastq/*.fastq.gz .
+cp //cephyr/NOBACKUP/groups/n2bin_gu/BIO512/Marcela/fastq/*.fastq.gz .
 ```
 
 
