@@ -50,7 +50,7 @@ In a normal situation you would use this file to download your data to the serve
 * Copy the files that are at ``/cephyr/users/davilam/Vera/ex1/fastq``. 
 
 ```
-cp /cephyr/users/davilam/Vera/ex1/*.fastq.gz .
+cp /cephyr/users/davilam/Vera/ex1/fastq/*.fastq.gz .
 ```
 
 
