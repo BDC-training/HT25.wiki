@@ -9,6 +9,8 @@ _Course: HT25 Bioinformatic for RNA and protein analysis (BIO512)_
 
 ***
 ## Mapping (STAR, samtools, MultiQC)
+
+* Log in to the server
 	
 Now that we have a good quality dataset, we need to align the reads to the reference genome. There are several short
 read aligners that can handle the non-contiguous transcript structure of RNAseq experiments. Here we will be 
