@@ -18,10 +18,10 @@ The index of the genome was already created using the following code - **DO NOT 
 
 ```bash
 # generating genome indexes with basic options
-STAR --runMode genomeGenerate                                   \ # to run the genome indices generation job
-    --genomeDir /cephyr/users/davilam/Vera/db/                  \ # directory where the genome is stored
-    --genomeFastaFiles /cephyr/users/davilam/Vera/db/chr12.fa   \ # genome reference sequence
-    --sjdbGTFfile /cephyr/users/davilam/Vera/db/genes_chr12.gtf \ # transcript annotation in GTF format
+STAR --runMode genomeGenerate                                                                           \ # to run the genome indices generation job
+    --genomeDir /cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db                   \ # directory where the genome is stored
+    --genomeFastaFiles /cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/chr12.fa   \ # genome reference sequence
+    --sjdbGTFfile /cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/genes_chr12.gtf \ # transcript annotation in GTF format
 ```
 
 * Create a directory named ``mapping`` under your ``ex1`` directory
@@ -41,8 +41,8 @@ STAR --runMode genomeGenerate                                   \ # to run the g
 
 # input
 file=$1
-Genes=/cephyr/users/davilam/Vera/db/genes_chr12.gtf
-dirIndex=/cephyr/users/davilam/Vera/db/
+Genes=/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/genes_chr12.gtf
+dirIndex=/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/
 dirTrim=../trimmed
 
 # modules
@@ -109,7 +109,7 @@ We can use also a loop:
 #SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/geneBody_%j.err  
 
 # input
-refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12_1000.bed
+refGene=/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/GRCh37_Ensembl_gene_12_1000.bed
 
 # modules
 module load RSeQC
@@ -146,7 +146,7 @@ for interacting with high-throughput sequencing data, to generate overall statis
 
 # input
 BAM_FILE=$1
-refGene=/cephyr/users/davilam/Vera/db/GRCh37_Ensembl_gene_12.bed
+refGene=/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/GRCh37_Ensembl_gene_12.bed
 
 # modules
 module load SAMtools
