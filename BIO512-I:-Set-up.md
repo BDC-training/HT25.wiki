@@ -96,7 +96,7 @@ To practice how you would prepare a database to be used by mapping algorithms, w
 
 * Create a directory named ``db`` and enter the directory.
 
->Q. Besides Ensemble, from where could you download the _Leishmania infantum_ genome?
+>Q. Besides Ensembl, from where could you download the _Leishmania infantum_ genome?
 
 * Go to [EnsemblProtists](https://protists.ensembl.org/index.html), a browser for protist genomes like _Leishmania_.
 
