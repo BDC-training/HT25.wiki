@@ -51,7 +51,7 @@ In a normal situation you would use this file to download your data to the serve
 ``. 
 
 ```
-cp //cephyr/NOBACKUP/groups/n2bin_gu/BIO512/Marcela/fastq/*.fastq.gz .
+cp /cephyr/NOBACKUP/groups/n2bin_gu/BIO512/Marcela/fastq/*.fastq.gz .
 ```
 
 
