@@ -80,11 +80,9 @@ It depends on what we want to quantify
 
 
 # input
-gtf=/cephyr/users/davilam/Vera/db/genes_chr12.gtf
+gtf=/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/genes_chr12.gtf
 
-fcDir=/cephyr/users/davilam/Vera/programs/subread-2.1.1-Linux-x86_64/bin
-# modules
-
+fcDir=/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/programs/
 
 # mapping trimmed reads with default parameters for one sample
 $fcDir/featureCounts -p                        \ # indicative that we are using paired-end data
