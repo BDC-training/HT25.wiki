@@ -38,7 +38,7 @@ igv.sh &
 
 >Q. What does this coloring scheme show?
  
-* Color the **Infected** alignment by first of pair strang
+* Color the **Infected** alignment by first of pair strand
   * Right click in the **Infected** alignment 
   * Select ``Color alignments by``
   * Click on  ``first of pair strand`` 
