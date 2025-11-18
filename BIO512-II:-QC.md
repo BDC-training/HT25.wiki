@@ -139,7 +139,7 @@ firefox /name/of/your/multiqc_report.html &
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_9.png" width="50%"></p>
 -->
 
->Q. In the Adapter Content graph, we see ther presence of an adapter. Which one is it and can it cause a problem when performnig the downstream analysis?
+>Q. In the Adapter Content graph, are there any adapters. Which one is it and can it cause a problem when performnig the downstream analysis?
 
 <!--
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_10.png" width="50%"></p>
@@ -155,7 +155,7 @@ Expected graphs, a little per base N content, expected duplication level. Ok!
 </details><br>-->
 
 
-## QC Filtering (Trim Galore!)
+## QC Filtering (Trimmomatic)
 
 There are a lot of tools that can help us to trim our data based on quality, either by removing the low quality ends,
 possible adapters left, etc. [Trimmomatic ](http://www.usadellab.org/cms/?page=trimmomatic)
