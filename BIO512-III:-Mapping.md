@@ -119,18 +119,19 @@ module load R
 
 # calculating the coverage over the gene body
 geneBody_coverage.py 
-    --input BAM-FILE_1, BAM-FILE-2, BAM-FILE-3, ...,   \ # all alignment files to analyze 
+    --input BAM-FILE_1, BAM-FILE-2, BAM-FILE-3, ...,   \ # ALL alignment files to analyze 
     --refgene $refGene                                 \ # Reference gene model in bed format
     --out-prefix rnaseq                                \ # output file name
-    --format png                                         # output format
+    --format pdf                                         # output format
 ```
 * Run the script
 
+<!--
 **Note**: if you have problems getting the graph, run the script created directly using R:
 ```
 Rscript rnaseq.geneBodyCoverage.r
 ```
-
+-->
 
 As it will take around 30 mins to get the results, let's generate other statistics that will help us to assess the data further. For this, we can use ``samtools``, a suite of programs 
 for interacting with high-throughput sequencing data, to generate overall statistics and then use [RSeQC](http://rseqc.sourceforge.net/), a program consisting of multiple python scripts, to evaluate in more detail some aspects of the data. Then we can then gather the info with ``MultiQC``.
