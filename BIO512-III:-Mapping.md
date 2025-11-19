@@ -157,17 +157,17 @@ module load MultiQC
 
 # calculating simple statistics
 samtools flagstat $BAM_FILE > $BAM_FILE.flagstat
-samtools idxstats $BAM_FILE > $BAM-FILE.idxstats
+samtools idxstats $BAM_FILE > $BAM_FILE.idxstats
 
 # calculating how mapped reads were distributed over genome feature
-read_distribution.py --input-file $BAM-FILE             \ # alignment file
+read_distribution.py --input-file $BAM_FILE             \ # alignment file
   --refgene $refGene                                    \ # Reference gene model in bed format
-  > $BAM-FILE.distribution                                # output file name
+  > $BAM_FILE.distribution                                # output file name
 
 # inferring which protocol was used: unstranded, stranded or reverse stranded
-infer_experiment.py --input-file $BAM-FILE              \ # alignment file
+infer_experiment.py --input-file $BAM_FILE              \ # alignment file
     --refgene $refGene                                  \ # Reference gene model in bed format
-    > $BAM-FILE.infer_experiment                          # output file name
+    > $BAM_FILE.infer_experiment                          # output file name
 ```
 
 * Queue the scripts for each sample
