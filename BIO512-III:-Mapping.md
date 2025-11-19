@@ -127,7 +127,12 @@ geneBody_coverage.py
 * Run the script
 
 As it will take around 30 mins to get the results, let's generate other statistics that will help us to assess the data further. For this, we can use ``samtools``, a suite of programs 
-for interacting with high-throughput sequencing data, to generate overall statistics and then use [RSeQC](http://rseqc.sourceforge.net/), a program consisting of multiple python scripts, to evaluate in more detail some aspects of the data. Then we can then gather the info with ``MultiQC``:
+for interacting with high-throughput sequencing data, to generate overall statistics and then use [RSeQC](http://rseqc.sourceforge.net/), a program consisting of multiple python scripts, to evaluate in more detail some aspects of the data. Then we can then gather the info with ``MultiQC``.
+
+_*Note*_: if you have problems getting the graph, run the script created directly using R:
+```
+Rscript rnaseq.geneBodyCoverage.r
+```
 
 
 </details>
