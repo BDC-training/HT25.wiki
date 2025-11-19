@@ -26,7 +26,7 @@ STAR --runMode genomeGenerate                                                   
     --sjdbGTFfile /cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/RNASeq_analysis/db/genes_chr12.gtf \ # transcript annotation in GTF format
 ```
 
-* Create a directory named ``mapping`` under your ``ex1`` directory
+* Create a directory named ``mapping`` 
 * Create a file named ``mapping.sh``
 * Copy this text:
 
@@ -38,8 +38,8 @@ STAR --runMode genomeGenerate                                                   
 #SBATCH -p vera
 #SBATCH -N 1 --cpus-per-task=12 
 #SBATCH -t 01:00:00
-#SBATCH --output=/cephyr/users/[your username]/Vera/ex1/logs/star_%j.out  
-#SBATCH --error=/cephyr/users/[your username]/Vera/ex1/logs/star_%j.err   
+#SBATCH --output=/cephyr/users/[your username]/Vera/logs/star_%j.out  
+#SBATCH --error=/cephyr/users/[your username]/Vera/logs/star_%j.err   
 
 # input
 file=$1
