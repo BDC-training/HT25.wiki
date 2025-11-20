@@ -198,7 +198,7 @@ Once you get the results (all of them), run ``multiqc`` using these flags:
 
 <!--* Open ``rnaseq.geneBodyCoverage.curves.png`` in your web browser-->
 
->Q. Do you think we have a problem with fragmentation? 
+>Q. Do you think we have a problem with degradation? 
 
 
 
