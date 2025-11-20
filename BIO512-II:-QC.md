@@ -120,7 +120,7 @@ firefox /name/of/your/multiqc_report.html &
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_4_a.png" width="50%"></p>
 -->
 
->Q. Looking a the Sequence Quality Histograms. What can you conclude about the quality?
+>Q. Looking at the Sequence Quality Histograms. What can you conclude about the quality?
 
 <!--
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_5.png" width="50%"></p>
