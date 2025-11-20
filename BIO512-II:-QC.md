@@ -139,7 +139,7 @@ firefox /name/of/your/multiqc_report.html &
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_9.png" width="50%"></p>
 -->
 
->Q. In the Adapter Content graph, are there any adapters. Which one is it and can it cause a problem when performnig the downstream analysis?
+>Q. In the Adapter Content graph, are there any adapters. Which one is it and can it cause a problem when performing the downstream analysis?
 
 <!--
 <img src="https://github.com/bcfgothenburg/Admin/blob/main/img/transcriptomics_10.png" width="50%"></p>
